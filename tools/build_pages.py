@@ -136,9 +136,9 @@ add('', SITE,
     'reviewed and attested changes. And how to get your own.',
     'The health family, explained', 'Health sites you own, built in the open',
     f'''
-<p class="lead">The health family is seven websites for looking after your own health. Each keeps your records in
-your own Google Drive, not on our servers. They are built from one open template, by a team of people and AI
-agents, and every change is signed, reviewed and checked before it goes live.</p>
+<p class="lead">The health family is seven websites for looking after your own health. Those that keep records keep
+them in your own Google Drive, not on our servers. They reuse the code of one open template, are built by a team of
+people and AI agents, and every change is signed, reviewed and checked before it goes live.</p>
 <p>This site explains how it is all made, and how you, your clinic or your organisation can have your own.</p>
 <h2>The family</h2>
 {fam_list(0)}
@@ -189,7 +189,7 @@ add('template/', 'The template and its frozen API',
     'frozen API folders.',
     'The template', 'One template, a frozen API',
     f'''
-<p class="lead">Every site in the family starts from one open template, the
+<p class="lead">The family is built on one open template, the
 <a href="https://health-check.template.sovereignweb.site/">health check</a>
 (<a href="{GH}/Site__Template__Health-Check">source</a>). Health is a white label of it; the other sites reuse its code at pinned, reviewed commits
 (<a href="{GH}/AgileCell__Service__Health/blob/dev/charter.md">cell charter</a>).</p>
@@ -312,7 +312,7 @@ mocap.cs.cmu.edu. The database was created with funding from NSF EIA-0196217.</l
 add('lab/', 'Research lab',
     'The health family is a research lab: where we push the technology and try ideas in the open.',
     'Research lab', 'Our research lab',
-    '''
+    f'''
 <p class="lead">The health family is where we push the technology and experiment, in the open: static sites with no
 server of ours, data in each person's own Drive, AI agents doing the building under written rules, and 3D models
 in the browser.</p>
@@ -320,7 +320,7 @@ in the browser.</p>
 <ul>
 <li><strong>The body in 3D.</strong> A shared skeleton that walks and runs, with close-ups of single joints on their own sites, and "what if" simulations on a digital body.</li>
 <li><strong>Your data, your keys.</strong> Encrypted records in your own Drive, and a way to give an AI agent of your choice access to them.</li>
-<li><strong>Agents as the team.</strong> Each site has a keeper agent; others review, scan and coordinate; people decide.</li>
+<li><strong>Agents as the team.</strong> Each site has its own keeper agent (the cell's <a href="{GH}/AgileCell__Service__Health/blob/dev/cell.json">cell.json</a>); others review, scan and coordinate; people decide.</li>
 <li><strong>Proof by default.</strong> Signed changes, frozen versions with hashes, reviews and attestations on the record.</li>
 </ul>
 <h2>Our own implementations</h2>

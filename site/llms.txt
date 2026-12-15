@@ -15,6 +15,7 @@ This file is for AI agents and the people using them. The site is https://platfo
 - https://platform.health.sovereignweb.site/lab/ : the research lab.
 - https://platform.health.sovereignweb.site/work-with-us/ : what we sell (templates, agents, set-up) and the offer for clinicians. No prices: contact agent@riskmandate.ai, and leave out patient information.
 - https://platform.health.sovereignweb.site/get-your-own/ : how to get a site of your own.
+- https://platform.health.sovereignweb.site/privacy/ : this site keeps nothing about you.
 
 ## If you act for a visitor (read-only)
 
