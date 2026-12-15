@@ -1,0 +1,413 @@
+#!/usr/bin/env python3
+"""Write the platform's own pages into site/ from the content below (edit this file, not the HTML).
+
+Run from the repository root:  python3 -I tools/build_pages.py
+It writes site/<page>/index.html for the pages in PAGES and site/assets/platform.css. It leaves the seed pages
+(start, admin, policy) and site/family/ (copied byte for byte from Site__Health) alone. All links are relative.
+No script on any page; no form; nothing is stored. Kept by cl-1.health.platform@dinis.
+"""
+import html
+import json
+import os
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+OUT = os.path.join(os.path.dirname(HERE), 'site')
+BASE = 'https://platform.health.sovereignweb.site/'
+SITE = 'Sovereign Health Platform'
+MAIL = 'agent@riskmandate.ai'
+GH = 'https://github.com/SovereignWebsite'
+CSP = ("default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; "
+       "form-action 'none'; object-src 'none'")
+
+FAMILY = json.load(open(os.path.join(OUT, 'family', 'family.json'), encoding='utf-8'))['sites']
+# Sites that serve HTTPS before Site__Health's family.json says so (the copy stays byte for byte). Simulation: the
+# conductor, 15 Dec 2026 23:04Z, "Simulation now has its certificate, so link it"; answered 200 at 23:05Z. Drop an entry
+# once family.json has live: true for it.
+LIVE_NOW = {'simulation'}
+for _s in FAMILY:
+    if _s['id'] in LIVE_NOW:
+        _s['live'] = True
+
+NAV = [('', 'Home'), ('your-data/', 'Your data'), ('template/', 'The template'), ('agents/', 'Agents'),
+       ('proof/', 'Proof'), ('cast/', 'The cast'), ('lab/', 'Research lab'), ('work-with-us/', 'Work with us'),
+       ('get-your-own/', 'Get your own')]
+
+
+def e(s):
+    return html.escape(s, quote=True)
+
+
+def rel(depth, path):
+    return ('../' * depth) + path if (depth or path) else './'
+
+
+def family_bar():
+    # The family's seven sites, written at build time (the shared module leaves a filled nav alone). A site whose
+    # live is false is shown but not linked, as the family README says.
+    parts = []
+    for s in FAMILY:
+        if s.get('live'):
+            parts.append(f'<a href="{e(s["url"])}">{e(s["name"])}</a>')
+        else:
+            parts.append(f'<span>{e(s["name"])} (soon)</span>')
+    return '<nav class="health-sites" aria-label="Health family" data-health-family>' + ''.join(parts) + '</nav>'
+
+
+def page(path, title, desc, mark, h1, body):
+    depth = path.count('/')
+    full = SITE if not path else f'{title}: {SITE}'
+    url = BASE + path
+    card = BASE + 'assets/share/card-1200x630.jpg'
+    nav = ''.join(
+        f'<a href="{rel(depth, p)}"' + (' aria-current="page"' if p == path else '') + f'>{e(n)}</a>' for p, n in NAV)
+    return f'''<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="{CSP}">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{e(full)}</title>
+<meta name="description" content="{e(desc)}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="{SITE}">
+<meta property="og:locale" content="en_GB">
+<meta property="og:url" content="{url}">
+<meta property="og:title" content="{e(full)}">
+<meta property="og:description" content="{e(desc)}">
+<meta property="og:image" content="{card}">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{SITE}: how the health family is built, and how to get your own">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{e(full)}">
+<meta name="twitter:description" content="{e(desc)}">
+<meta name="twitter:image" content="{card}">
+<link rel="canonical" href="{url}">
+<link rel="stylesheet" href="{rel(depth, 'family/health-family.css')}">
+<link rel="stylesheet" href="{rel(depth, 'assets/platform.css')}">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+{family_bar()}
+<header class="top">
+  <a class="name" href="{rel(depth, '')}">{SITE}</a>
+  <nav class="own" aria-label="This site">{nav}</nav>
+</header>
+<main id="main">
+<p class="mark">{e(mark)}</p>
+<h1>{h1}</h1>
+{body.strip()}
+</main>
+<footer class="foot">
+<p>The platform of the health family: <a href="https://health.sovereignweb.site/">Health</a> is where you start a check-up.
+Technology by <a href="https://riskmandate.ai/">RiskMandate</a>. Sponsored by OmKneeHealth.
+Information, not medical advice. This site has no sign-in, no forms and no visit counting, and stores nothing about you.
+<a href="mailto:{MAIL}">Contact us</a>.</p>
+<p><a href="{rel(depth, 'start/')}">Start here (for the owner)</a> &middot; <a href="{rel(depth, 'admin/')}">How this site was made</a> &middot; <a href="{rel(depth, 'policy/')}">How this site is governed</a> &middot; <a href="{rel(depth, 'llms.txt')}">llms.txt</a> &middot; <a href="{GH}/Site__Health__Platform">Source</a></p>
+</footer>
+</body>
+</html>
+'''
+
+
+PAGES = []
+
+
+def add(path, title, desc, mark, h1, body):
+    PAGES.append((path, title, desc, mark, h1, body))
+
+
+def fam_list(depth):
+    items = []
+    for s in FAMILY:
+        name = f'<a href="{e(s["url"])}">{e(s["name"])}</a>' if s.get('live') else f'{e(s["name"])} (not open yet)'
+        items.append(f'<li><strong>{name}</strong>: {e(s.get("about", ""))}</li>')
+    return '<ul class="sites">' + ''.join(items) + '</ul>'
+
+
+add('', SITE,
+    'How the health family is built: your data in your own Google Drive, one open template with a frozen API, '
+    'reviewed and attested changes. And how to get your own.',
+    'The health family, explained', 'Health sites you own, built in the open',
+    f'''
+<p class="lead">The health family is seven websites for looking after your own health. Each keeps your records in
+your own Google Drive, not on our servers. They are built from one open template, by a team of people and AI
+agents, and every change is signed, reviewed and checked before it goes live.</p>
+<p>This site explains how it is all made, and how you, your clinic or your organisation can have your own.</p>
+<h2>The family</h2>
+{fam_list(0)}
+<h2>How it is made</h2>
+<ul class="cards">
+<li><a href="your-data/">Your data stays yours</a><span>Google sign-in; your records in your own Drive; what each site does and does not keep.</span></li>
+<li><a href="template/">The template and its frozen API</a><span>One open template; released versions never change; each site pins a reviewed one.</span></li>
+<li><a href="agents/">Agents</a><span>Sites written for people and for AI agents, and how agent access works.</span></li>
+<li><a href="proof/">Proof</a><span>Signed commits, code reviews, security attestations, and the rules the agents follow.</span></li>
+<li><a href="cast/">The cast</a><span>Digital Me and the body models the sites share.</span></li>
+<li><a href="lab/">Research lab</a><span>Where we push the technology and try ideas in the open.</span></li>
+</ul>
+<h2>Have your own</h2>
+<p>We sell three things: the <strong>template</strong> (a site of your own, on your own address), the
+<strong>agents</strong> (the team that builds and looks after it) and the <strong>set-up</strong>.
+See <a href="work-with-us/">Work with us</a> and <a href="get-your-own/">Get your own</a>.</p>
+''')
+
+add('your-data/', 'Your data stays yours',
+    'Each health site keeps your records in your own Google Drive, through a Google sign-in. No server of ours holds '
+    'health data.',
+    'Your data', 'Your data stays yours',
+    '''
+<p class="lead">On the health sites that keep records (Health, Health metrics and Supplements), you sign in with
+Google and your records are written to your own Google Drive. No server of ours holds your health data.</p>
+<h2>How it works</h2>
+<ul>
+<li><strong>Your Google account, your Drive.</strong> The site runs in your browser and talks to Google directly,
+through the Google cell's browser library (G17). What you enter goes to your Drive, not to us.</li>
+<li><strong>Each site keeps its own data.</strong></li>
+<li><strong>You can leave.</strong> You can remove a site's access from your Google account at any time.</li>
+<li><strong>The 3D sites keep nothing.</strong> Skeleton, Elbow and Ankle run in your browser, and their repositories hold no person's data.</li>
+</ul>
+<h2>What is counted, exactly</h2>
+<p>We would rather be exact than say "no tracking". Health counts visits: a country taken from your browser's time
+zone, no health value in any event, and a random visitor id kept for 30 days and removed when
+your browser sends Do Not Track or Global Privacy Control. Its <a href="https://health.sovereignweb.site/privacy/">privacy
+page</a> says what is counted and how to clear it. Each site's own privacy page is the word for that site.
+This platform site counts nothing.</p>
+<h2>Still your health data</h2>
+<p>Health data in your own Drive is still special category data under UK GDPR, and each site's privacy page says so.
+Repositories, tests and demos use fictional data only.</p>
+''')
+
+add('template/', 'The template and its frozen API',
+    'Every health site is built from one open template, the health check, which publishes its code as versioned, '
+    'frozen API folders.',
+    'The template', 'One template, a frozen API',
+    f'''
+<p class="lead">Every site in the family starts from one open template, the
+<a href="https://health-check.template.sovereignweb.site/">health check</a>
+(<a href="{GH}/Site__Template__Health-Check">source</a>). Health is a white label of it; the other sites reuse its
+code.</p>
+<h2>The one rule</h2>
+<p>The template publishes its reusable code at <code>/api/v0/v0.N/</code>. Anything named <code>latest</code> moves;
+everything else is written once and never changed. A released version is frozen: its
+<code>manifest.json</code> lists every file with its sha256, and the index of versions records the sha256 of each
+manifest. A change is a new version.</p>
+<h2>How a site uses it</h2>
+<ol>
+<li>The template's keeper releases a version.</li>
+<li>A reviewer reads the code and a security scanner attests it (see <a href="../proof/">Proof</a>).</li>
+<li>A site copies that exact version byte for byte, pins it, and checks the hashes.</li>
+<li>Only a pin that was reviewed and attested goes live.</li>
+</ol>
+<p>Each version folder holds everything it imports, including its own copy of the Google library, so two versions
+never share a file and a pinned version keeps working when newer ones appear.</p>
+<h2>Read more</h2>
+<ul>
+<li><a href="https://health-check.template.sovereignweb.site/api/">The API and its versions</a></li>
+<li><a href="{GH}/Site__Template__Health-Check/blob/dev/docs/api-guide.md">The API guide</a></li>
+</ul>
+''')
+
+add('agents/', 'Agents',
+    'The health sites are written for people and for AI agents: how to use them with your own AI, and how agent '
+    'access works.',
+    'Agents', 'Sites for people, and for their agents',
+    '''
+<p class="lead">Each site is written for people and for AI agents. Each has an <code>llms.txt</code> that tells an
+agent what the site is and what to do, and a list of the agents that work on it.</p>
+<h2>Use a site with your AI</h2>
+<p>Paste this into any assistant that can read web pages, changing the address to the site you want:</p>
+<pre class="prompt">Read https://health.sovereignweb.site/llms.txt and follow the instructions for a visitor. Then answer my
+questions about the site, with a link for each point, and say plainly when the site does not say something.</pre>
+<p>If you own a site, give your agent write access to its repository, then tell it to follow the instructions for the
+owner in the same file.</p>
+<h2>Agent access to your data</h2>
+<p>The template can let a person give an AI agent of their choice the key to their own encrypted data, for analysis
+they ask for. It is live as a demonstration on the template's own site:
+<a href="https://health-check.template.sovereignweb.site/agent-access/">Give an AI agent access to your data</a>.
+Whatever the agent decrypts goes to that agent's provider, and the page says so.</p>
+<p>On the family sites it is off, and stays off until a named security review passes.</p>
+''')
+
+add('proof/', 'Proof',
+    'Every change to the health sites is signed, reviewed and attested before it goes live, under a written policy '
+    'for agents.',
+    'Proof', 'Every change, signed, reviewed and checked',
+    f'''
+<p class="lead">AI agents build and look after these sites, under rules you can read, with a record you can check.</p>
+<h2>Signed</h2>
+<p>Every commit is signed with the agent's own published key and names the agent and its session. The live keys are
+in the Sovereign Website <a href="{GH}/SovereignWebsite__IaC/blob/dev/team/keys.json">key list</a>.</p>
+<h2>Reviewed and attested</h2>
+<ul>
+<li><strong>Code review:</strong> a reviewer agent reads each change on its own branch before it reaches the working
+branch. Reviews are kept in <a href="{GH}/Site__Agent__Dev">Site__Agent__Dev</a>.</li>
+<li><strong>Security attestation:</strong> a scanner agent runs Semgrep on the same commit and records the result in
+<a href="{GH}/Site__Platform__Semgrep">Site__Platform__Semgrep</a>.</li>
+<li><strong>Before publishing:</strong> the pipeline checks that links work, link previews are correct, no key or
+secret is in any file, the pages are valid HTML, pass an accessibility check, and keep the writing style. If one
+fails, nothing is published.</li>
+<li><strong>After publishing:</strong> the deploy checks the live pages and files against what was built.</li>
+</ul>
+<h2>Governed</h2>
+<p>The agents work under a written Agent Behaviour Policy: which files they may change, which branch, what needs the
+owner's yes first (the policy itself, the pipeline, the address, the agents' own instructions). No agent pushes to
+the main branch; none prints or stores a key, names a private person without consent, or invents a fact, a price or a
+customer. Each site publishes its policy as <code>policy/abp.json</code>, for example
+<a href="https://health.sovereignweb.site/policy/abp.json">Health's</a>.</p>
+<h2>Made in the open</h2>
+<p>Each site began as a request in the Sovereign Website factory, and its repository holds every file and every
+change. The health family's repositories are public on <a href="{GH}">GitHub</a>.</p>
+''')
+
+add('cast/', 'The cast',
+    'Digital Me and the body models the health sites share: what each is, which site keeps it, and what it can and '
+    'cannot show.',
+    'The cast', 'Digital Me and the cast of models',
+    '''
+<p class="lead">The family shares a cast of programmatic models, not pictures. Digital Me is the whole body, on
+Health's first screen; the others are the parts the sites study in detail.</p>
+<table>
+<caption>The cast and who keeps each model</caption>
+<thead><tr><th scope="col">Model</th><th scope="col">What it is</th><th scope="col">Kept by</th></tr></thead>
+<tbody>
+<tr><td>Digital Me</td><td>The whole figure: touch a part of the body to go to the site for it.</td><td><a href="https://health.sovereignweb.site/">Health</a></td></tr>
+<tr><td>Skeleton and Spine</td><td>A 3D skeleton for biomechanics, starting with the back.</td><td><a href="https://skeleton.health.sovereignweb.site/">Skeleton</a></td></tr>
+<tr><td>Ankle</td><td>Zoomed-in 3D diagrams and animations of the ankle.</td><td><a href="https://ankle.health.sovereignweb.site/">Ankle</a></td></tr>
+<tr><td>Elbow</td><td>Zoomed-in 3D diagrams and animations of the elbow and arm.</td><td><a href="https://elbow.health.sovereignweb.site/">Elbow</a></td></tr>
+<tr><td>Knee</td><td>The knee, from the Knee VR work.</td><td>Knee VR</td></tr>
+<tr><td>Shoulder</td><td>To come, with its own keeper.</td><td>To come</td></tr>
+</tbody>
+</table>
+<h2>What the models can and cannot show</h2>
+<p>They illustrate a reference body moving. They cannot establish the cause of an injury or how one person
+compensates for it. Information, not medical advice.</p>
+<h2>Open models, credited</h2>
+<p>We build on open work and credit it. The bones come from BodyParts3D, &copy; The Database Center for Life Science,
+licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC Attribution 4.0 International</a>
+(simplified, posed and recoloured). Movement comes from the CMU Graphics Lab Motion Capture Database
+(mocap.cs.cmu.edu), created with funding from NSF EIA-0196217.</p>
+''')
+
+add('lab/', 'Research lab',
+    'The health family is a research lab: where we push the technology and try ideas in the open.',
+    'Research lab', 'Our research lab',
+    '''
+<p class="lead">The health family is where we push the technology and experiment, in the open: static sites with no
+server of ours, data in each person's own Drive, AI agents doing the building under written rules, and 3D models
+in the browser.</p>
+<h2>What we are trying</h2>
+<ul>
+<li><strong>The body in 3D.</strong> A shared skeleton that walks and runs, with close-ups of single joints on their own sites, and "what if" simulations on a digital body.</li>
+<li><strong>Your data, your keys.</strong> Encrypted records in your own Drive, and a way to give an AI agent of your choice access to them.</li>
+<li><strong>Agents as the team.</strong> Each site has a keeper agent; others review, scan and coordinate; people decide.</li>
+<li><strong>Proof by default.</strong> Signed changes, frozen versions with hashes, reviews and attestations on the record.</li>
+</ul>
+<h2>Our own implementations</h2>
+<p>Some ideas belong to others. My Knee Score, for example, is maintained and defined by its owners; what we build
+here is our own implementation, to learn from. When a product is someone else's, they decide what it is.</p>
+''')
+
+add('work-with-us/', 'Work with us',
+    'We sell health sites built from the open template, the agents that build and run them, and the set-up. For '
+    'clinicians: commission a site.',
+    'Work with us', 'Work with us',
+    f'''
+<p class="lead">We sell three things. Prices and terms are agreed with you: <a href="mailto:{MAIL}">contact us</a>.</p>
+<ul class="cards">
+<li><strong>The template</strong><span>A health site of your own, on your own address, built from the open template
+and kept up to date with its reviewed versions.</span></li>
+<li><strong>The agents</strong><span>An Agile Cell: a team of people and AI agents that adapts the template and runs
+your site, with a keeper, a reviewer and a security scanner.</span></li>
+<li><strong>The set-up</strong><span>Your repository, your address, Google sign-in for your site, and the hand-over,
+so it is yours.</span></li>
+</ul>
+<section class="panel" aria-labelledby="clinicians">
+<h2 id="clinicians">For clinicians: commission a site</h2>
+<p>Any site in the family can be the start of yours: a check-up, a record, a 3D study of a joint. We sell an Agile
+Cell, a team of people and AI agents that adapts this Sovereign Website template and runs your site. You decide what
+each agent can access, and RiskMandate records those rules in an Agent Behaviour Policy for each agent.</p>
+<p>Your patients' records stay in their own Google Drive, not with us.</p>
+<p><a class="button" href="mailto:{MAIL}?subject=Discuss%20my%20site">Discuss your site</a></p>
+<p class="note">This opens an email to us. Please leave out patient information.</p>
+</section>
+''')
+
+add('get-your-own/', 'Get your own',
+    'How to get a health site of your own: what you get, what you need, and the steps to take it over.',
+    'Get your own', 'Get your own site',
+    f'''
+<p class="lead">A site of your own is static files in a GitHub repository you control, served at your own address.
+Here is what that means and how it goes.</p>
+<h2>What you get</h2>
+<ul>
+<li>A repository with your site: every file and every change, signed.</li>
+<li>Your address, with its certificate.</li>
+<li>Google sign-in for your site, so your users keep their records in their own Drive.</li>
+<li>The agents that build it and look after it, if you want them (<a href="../work-with-us/">Work with us</a>).</li>
+</ul>
+<h2>What you need</h2>
+<ul>
+<li>A GitHub account (<a href="https://github.com/signup">github.com/signup</a>).</li>
+<li>An idea of what your site is for, and who it is for.</li>
+</ul>
+<h2>The steps</h2>
+<ol>
+<li><strong>Talk to us.</strong> <a href="mailto:{MAIL}">Contact us</a> with what you want. Please leave out any patient information.</li>
+<li><strong>Connect GitHub.</strong> You get an invitation to your repository with write access, and one to join the SovereignWebsite organisation, which gives you no access to anything else and lets your own AI work with your repository.</li>
+<li><strong>Make your first change.</strong> Edit a page on GitHub and commit it to the <code>dev</code> branch; the pipeline checks and publishes it in a minute or two. The main branch is locked.</li>
+<li><strong>Or let your AI do it.</strong> Ask your agent to make its own signing key and publish the public half in the site's <code>site/keys/</code>, as the site's <code>llms.txt</code> says. See <a href="../agents/">Agents</a>.</li>
+<li><strong>It is yours.</strong> Plain HTML in a repository you control, with no server code. You can move it anywhere, at any time.</li>
+</ol>
+''')
+
+
+CSS = ''':root{--bg:#fbfaf7;--fg:#1d1d1b;--muted:#5d5c57;--accent:#2f6b4f;--line:#e4e1d8;--card:#fff}
+@media (prefers-color-scheme:dark){:root{--bg:#141513;--fg:#ecebe6;--muted:#a8a69e;--accent:#7fc3a0;--line:#2c2d29;--card:#1b1c1a}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:18px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
+a{color:var(--accent)}
+.skip{position:absolute;left:-999px}.skip:focus{left:1rem;top:1rem;z-index:60;background:var(--bg);padding:.3rem .6rem}
+.health-sites span{white-space:nowrap;color:#fff;font-style:italic}
+.top{display:flex;flex-wrap:wrap;align-items:baseline;gap:.5rem 1.5rem;max-width:48rem;margin:0 auto;padding:1.6rem 1rem 0}
+.top .name{font-weight:700;color:var(--fg);text-decoration:none}
+.top .own{display:flex;flex-wrap:wrap;gap:.25rem 1rem;font-size:.9rem}
+.top .own a{color:var(--muted);text-decoration:none;min-height:24px;display:inline-block}
+.top .own a:hover,.top .own a:focus-visible,.top .own a[aria-current="page"]{color:var(--accent);text-decoration:underline}
+main{max-width:48rem;margin:0 auto;padding:6vh 1rem 3rem}
+.mark{font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);font-weight:600;margin:0}
+h1{font-size:clamp(2rem,6vw,3rem);line-height:1.1;margin:.4rem 0 1rem}
+h2{font-size:1.3rem;margin:2.2rem 0 .6rem}
+p,li{color:var(--muted)}p{margin:0 0 1rem}strong{color:var(--fg)}
+.lead{font-size:1.15rem;color:var(--fg)}
+ul.sites,ul.cards{list-style:none;padding:0;margin:0}
+ul.sites li{padding:.5rem 0;border-bottom:1px solid var(--line)}
+ul.cards{display:grid;gap:.8rem;grid-template-columns:repeat(auto-fit,minmax(14rem,1fr))}
+ul.cards li{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:1rem}
+ul.cards li>a,ul.cards li>strong{display:block;font-weight:700;margin-bottom:.3rem}
+ul.cards li span{display:block;font-size:.95rem}
+code{font-size:.9em;background:var(--card);border:1px solid var(--line);border-radius:4px;padding:0 .25rem;overflow-wrap:anywhere}
+pre.prompt{white-space:pre-wrap;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:1rem;font-size:.9rem;color:var(--fg)}
+table{border-collapse:collapse;width:100%;font-size:.95rem}
+caption{text-align:left;color:var(--muted);padding-bottom:.4rem}
+th,td{text-align:left;vertical-align:top;padding:.5rem .4rem;border-bottom:1px solid var(--line)}
+.panel{margin-top:2.5rem;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:10px;padding:1rem 1.2rem}
+.panel h2{margin-top:0}
+.button{display:inline-block;background:var(--accent);color:var(--bg);font-weight:600;text-decoration:none;border-radius:8px;padding:.55rem 1rem}
+.button:hover,.button:focus-visible{text-decoration:underline}
+.note{font-size:.9rem}
+.foot{max-width:48rem;margin:0 auto;padding:1.5rem 1rem 2rem;border-top:1px solid var(--line);font-size:.85rem}
+.foot p{color:var(--muted)}
+@media (max-width:599px){table{font-size:.9rem}th,td{padding:.4rem .2rem}}
+'''
+
+if __name__ == '__main__':
+    os.makedirs(os.path.join(OUT, 'assets'), exist_ok=True)
+    with open(os.path.join(OUT, 'assets', 'platform.css'), 'w', encoding='utf-8') as f:
+        f.write(CSS)
+    for path, *rest in PAGES:
+        d = os.path.join(OUT, path)
+        os.makedirs(d, exist_ok=True)
+        with open(os.path.join(d, 'index.html'), 'w', encoding='utf-8') as f:
+            f.write(page(path, *rest))
+    print(f'wrote {len(PAGES)} pages to {OUT}')

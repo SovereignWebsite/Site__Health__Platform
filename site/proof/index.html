@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Proof: Sovereign Health Platform</title>
+<meta name="description" content="Every change to the health sites is signed, reviewed and attested before it goes live, under a written policy for agents.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Sovereign Health Platform">
+<meta property="og:locale" content="en_GB">
+<meta property="og:url" content="https://platform.health.sovereignweb.site/proof/">
+<meta property="og:title" content="Proof: Sovereign Health Platform">
+<meta property="og:description" content="Every change to the health sites is signed, reviewed and attested before it goes live, under a written policy for agents.">
+<meta property="og:image" content="https://platform.health.sovereignweb.site/assets/share/card-1200x630.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Sovereign Health Platform: how the health family is built, and how to get your own">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Proof: Sovereign Health Platform">
+<meta name="twitter:description" content="Every change to the health sites is signed, reviewed and attested before it goes live, under a written policy for agents.">
+<meta name="twitter:image" content="https://platform.health.sovereignweb.site/assets/share/card-1200x630.jpg">
+<link rel="canonical" href="https://platform.health.sovereignweb.site/proof/">
+<link rel="stylesheet" href="../family/health-family.css">
+<link rel="stylesheet" href="../assets/platform.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<nav class="health-sites" aria-label="Health family" data-health-family><a href="https://health.sovereignweb.site/">Health</a><a href="https://metrics.health.sovereignweb.site/">Health metrics</a><a href="https://supplements.health.sovereignweb.site/">Supplements</a><a href="https://skeleton.health.sovereignweb.site/">Skeleton</a><a href="https://simulation.health.sovereignweb.site/">Simulation</a><a href="https://elbow.health.sovereignweb.site/">Elbow</a><a href="https://ankle.health.sovereignweb.site/">Ankle</a></nav>
+<header class="top">
+  <a class="name" href="../">Sovereign Health Platform</a>
+  <nav class="own" aria-label="This site"><a href="../">Home</a><a href="../your-data/">Your data</a><a href="../template/">The template</a><a href="../agents/">Agents</a><a href="../proof/" aria-current="page">Proof</a><a href="../cast/">The cast</a><a href="../lab/">Research lab</a><a href="../work-with-us/">Work with us</a><a href="../get-your-own/">Get your own</a></nav>
+</header>
+<main id="main">
+<p class="mark">Proof</p>
+<h1>Every change, signed, reviewed and checked</h1>
+<p class="lead">AI agents build and look after these sites, under rules you can read, with a record you can check.</p>
+<h2>Signed</h2>
+<p>Every commit is signed with the agent's own published key and names the agent and its session. The live keys are
+in the Sovereign Website <a href="https://github.com/SovereignWebsite/SovereignWebsite__IaC/blob/dev/team/keys.json">key list</a>.</p>
+<h2>Reviewed and attested</h2>
+<ul>
+<li><strong>Code review:</strong> a reviewer agent reads each change on its own branch before it reaches the working
+branch. Reviews are kept in <a href="https://github.com/SovereignWebsite/Site__Agent__Dev">Site__Agent__Dev</a>.</li>
+<li><strong>Security attestation:</strong> a scanner agent runs Semgrep on the same commit and records the result in
+<a href="https://github.com/SovereignWebsite/Site__Platform__Semgrep">Site__Platform__Semgrep</a>.</li>
+<li><strong>Before publishing:</strong> the pipeline checks that links work, link previews are correct, no key or
+secret is in any file, the pages are valid HTML, pass an accessibility check, and keep the writing style. If one
+fails, nothing is published.</li>
+<li><strong>After publishing:</strong> the deploy checks the live pages and files against what was built.</li>
+</ul>
+<h2>Governed</h2>
+<p>The agents work under a written Agent Behaviour Policy: which files they may change, which branch, what needs the
+owner's yes first (the policy itself, the pipeline, the address, the agents' own instructions). No agent pushes to
+the main branch; none prints or stores a key, names a private person without consent, or invents a fact, a price or a
+customer. Each site publishes its policy as <code>policy/abp.json</code>, for example
+<a href="https://health.sovereignweb.site/policy/abp.json">Health's</a>.</p>
+<h2>Made in the open</h2>
+<p>Each site began as a request in the Sovereign Website factory, and its repository holds every file and every
+change. The health family's repositories are public on <a href="https://github.com/SovereignWebsite">GitHub</a>.</p>
+</main>
+<footer class="foot">
+<p>The platform of the health family: <a href="https://health.sovereignweb.site/">Health</a> is where you start a check-up.
+Technology by <a href="https://riskmandate.ai/">RiskMandate</a>. Sponsored by OmKneeHealth.
+Information, not medical advice. This site has no sign-in, no forms and no visit counting, and stores nothing about you.
+<a href="mailto:agent@riskmandate.ai">Contact us</a>.</p>
+<p><a href="../start/">Start here (for the owner)</a> &middot; <a href="../admin/">How this site was made</a> &middot; <a href="../policy/">How this site is governed</a> &middot; <a href="../llms.txt">llms.txt</a> &middot; <a href="https://github.com/SovereignWebsite/Site__Health__Platform">Source</a></p>
+</footer>
+</body>
+</html>

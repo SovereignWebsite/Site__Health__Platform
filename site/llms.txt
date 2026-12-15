@@ -4,6 +4,18 @@
 
 This file is for AI agents and the people using them. The site is https://platform.health.sovereignweb.site/, static files in the public repository https://github.com/SovereignWebsite/Site__Health__Platform (served from site/ on the dev branch). Pick the section that matches who you are acting for, read it in full, then follow it.
 
+## The pages
+
+- https://platform.health.sovereignweb.site/ : the health family and what this site is for.
+- https://platform.health.sovereignweb.site/your-data/ : your records in your own Google Drive, and what each site counts.
+- https://platform.health.sovereignweb.site/template/ : the open template and its frozen, versioned API.
+- https://platform.health.sovereignweb.site/agents/ : using a site with your AI, and agent access.
+- https://platform.health.sovereignweb.site/proof/ : signed commits, reviews, attestations, the Agent Behaviour Policy.
+- https://platform.health.sovereignweb.site/cast/ : Digital Me and the body models, who keeps each, open sources credited.
+- https://platform.health.sovereignweb.site/lab/ : the research lab.
+- https://platform.health.sovereignweb.site/work-with-us/ : what we sell (templates, agents, set-up) and the offer for clinicians. No prices: contact agent@riskmandate.ai, and leave out patient information.
+- https://platform.health.sovereignweb.site/get-your-own/ : how to get a site of your own.
+
 ## If you act for a visitor (read-only)
 
 - Read the site's pages, starting at https://platform.health.sovereignweb.site/.
