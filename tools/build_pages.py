@@ -29,7 +29,7 @@ for _s in FAMILY:
         _s['live'] = True
 
 NAV = [('', 'Home'), ('your-data/', 'Your data'), ('template/', 'The template'), ('agents/', 'Agents'),
-       ('proof/', 'Proof'), ('cast/', 'The cast'), ('lab/', 'Research lab'), ('work-with-us/', 'Work with us'),
+       ('proof/', 'Proof'), ('cast/', 'The cast'), ('lab/', 'Research lab'), ('my-knee-score/', 'My Knee Score'), ('work-with-us/', 'Work with us'),
        ('get-your-own/', 'Get your own')]
 
 
@@ -95,6 +95,9 @@ def page(path, title, desc, mark, h1, body):
   <nav class="own" aria-label="This site">{nav}</nav>
 </header>
 <main id="main">
+<p class="mvp"><strong>An MVP.</strong> This is a template, powered by <a href="https://riskmandate.ai/">RiskMandate</a> and
+<a href="https://sovereignwebsite.ai/">Sovereign Website</a>. The real versions are driven by the websites and the doctors
+who own them. <a href="{rel(depth, 'my-knee-score/')}">See the first example</a>.</p>
 <p class="mark">{e(mark)}</p>
 <h1>{h1}</h1>
 {body.strip()}
@@ -140,7 +143,17 @@ add('', SITE,
 them in your own Google Drive, not on our servers. They reuse the code of one open template, are built by a team of
 people and AI agents, and every change is signed, reviewed and checked before it goes live.</p>
 <p>This site explains how it is all made, and how you, your clinic or your organisation can have your own.</p>
-<h2>The family</h2>
+<h2>How the family fits together</h2>
+<ul class="sites">
+<li><strong>Wellness</strong>: the check-up questions, on a site of their own (coming, at wellness.health.sovereignweb.site).</li>
+<li><strong><a href="https://health.sovereignweb.site/">Health</a></strong>: the hub, with Digital Me, which combines everything and shows how it fits together.</li>
+<li><strong>The body-part sites</strong>: <a href="https://skeleton.health.sovereignweb.site/">Skeleton</a>, <a href="https://simulation.health.sovereignweb.site/">Simulation</a>, <a href="https://elbow.health.sovereignweb.site/">Elbow</a> and <a href="https://ankle.health.sovereignweb.site/">Ankle</a>, with Shoulder to come.</li>
+<li><strong>Your records</strong>: <a href="https://metrics.health.sovereignweb.site/">Health metrics</a> and <a href="https://supplements.health.sovereignweb.site/">Supplements</a>.</li>
+<li><strong>The platform</strong>: this site, which explains it all and sells it.</li>
+</ul>
+<h2>The platform in action: My Knee Score</h2>
+<p>My Knee Score is the first example of the platform being used in action: <a href="my-knee-score/">read the case study</a>.</p>
+<h2>Every site in the family</h2>
 {fam_list(0)}
 <h2>How it is made</h2>
 <ul class="cards">
@@ -324,9 +337,35 @@ in the browser.</p>
 <li><strong>Proof by default.</strong> Signed changes, frozen versions with hashes, reviews and attestations on the record.</li>
 </ul>
 <h2>Our own implementations</h2>
-<p>Some ideas belong to others. My Knee Score, for example, is maintained and defined by its owners; what we build
-here is our own implementation, to learn from. When a product is someone else's, they decide what it is.</p>
+<p>Some ideas belong to others. My Knee Score is maintained and defined by its owners; what we build here is our own
+implementation, to learn from (<a href="../my-knee-score/">the case study</a>). When a product is someone else's, they
+decide what it is.</p>
 ''')
+
+add('my-knee-score/', 'My Knee Score',
+    'My Knee Score is the first example of the platform being used in action: a knee score, rebuilt as a static site '
+    'with each person\'s answers in their own Google Drive.',
+    'Case study', 'The first example: My Knee Score',
+    f'''
+<p class="lead">My Knee Score is the first example of our platform being used in action.</p>
+<h2>What it is</h2>
+<p>Answer ten questions about your knee and get a score out of 100, with a simple way to track your recovery over time
+(<a href="https://mykneescore.health.sovereignweb.site/">our implementation</a>).</p>
+<h2>Whose it is</h2>
+<p>My Knee Score belongs to its owners, who maintain and define it at <a href="https://mykneescore.com/">mykneescore.com</a>.
+What runs at <a href="https://mykneescore.health.sovereignweb.site/">mykneescore.health.sovereignweb.site</a> is our own implementation of it, built on the
+platform: they decide what My Knee Score is; we show how the platform can carry it.</p>
+<h2>What the platform brought</h2>
+<ul>
+<li>A static, client-side site, with Google sign-in and each person's answers in their own Google Drive.</li>
+<li>Code reused from the open template at reviewed commits, a keeper agent, code review and security attestation before anything went live (see <a href="../proof/">Proof</a>).</li>
+<li>A site written for agents too: its <a href="https://mykneescore.health.sovereignweb.site/llms.txt">llms.txt</a>.</li>
+</ul>
+<h2>Why it matters</h2>
+<p>This is an MVP. The real versions of sites like this are driven by the websites and the doctors who own them; the
+platform is how they get one. <a href="../work-with-us/">Work with us</a>.</p>
+''')
+
 
 add('work-with-us/', 'Work with us',
     'We sell health sites built from the open template, the agents that build and run them, and the set-up. For '
@@ -436,6 +475,7 @@ th,td{text-align:left;vertical-align:top;padding:.5rem .4rem;border-bottom:1px s
 .button{display:inline-block;background:var(--accent);color:var(--bg);font-weight:600;text-decoration:none;border-radius:8px;padding:.55rem 1rem}
 .button:hover,.button:focus-visible{text-decoration:underline}
 .note{font-size:.9rem}
+.mvp{font-size:.9rem;border:1px solid var(--line);border-radius:8px;padding:.5rem .8rem;margin:0 0 1.5rem;background:var(--card)}
 .foot{max-width:48rem;margin:0 auto;padding:1.5rem 1rem 2rem;border-top:1px solid var(--line);font-size:.85rem}
 .foot p{color:var(--muted)}
 @media (max-width:599px){table{font-size:.9rem}th,td{padding:.4rem .2rem}}

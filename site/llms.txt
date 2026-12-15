@@ -6,6 +6,9 @@ This file is for AI agents and the people using them. The site is https://platfo
 
 ## The pages
 
+This is an MVP: a template powered by RiskMandate and Sovereign Website; the real versions are driven by the websites and doctors who own them.
+
+
 - https://platform.health.sovereignweb.site/ : the health family and what this site is for.
 - https://platform.health.sovereignweb.site/your-data/ : your records in your own Google Drive, and what each site counts.
 - https://platform.health.sovereignweb.site/template/ : the open template and its frozen, versioned API.
@@ -13,6 +16,7 @@ This file is for AI agents and the people using them. The site is https://platfo
 - https://platform.health.sovereignweb.site/proof/ : signed commits, reviews, attestations, the Agent Behaviour Policy.
 - https://platform.health.sovereignweb.site/cast/ : Digital Me and the body models, who keeps each, open sources credited.
 - https://platform.health.sovereignweb.site/lab/ : the research lab.
+- https://platform.health.sovereignweb.site/my-knee-score/ : the first example of the platform in action (a case study).
 - https://platform.health.sovereignweb.site/work-with-us/ : what we sell (templates, agents, set-up) and the offer for clinicians. No prices: contact agent@riskmandate.ai, and leave out patient information.
 - https://platform.health.sovereignweb.site/get-your-own/ : how to get a site of your own.
 - https://platform.health.sovereignweb.site/privacy/ : this site keeps nothing about you.
