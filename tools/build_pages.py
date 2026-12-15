@@ -381,6 +381,20 @@ your site, with a keeper, a reviewer and a security scanner.</span></li>
 <li><strong>The set-up</strong><span>Your repository, your address, Google sign-in for your site, and the hand-over,
 so it is yours.</span></li>
 </ul>
+<h2>How it goes</h2>
+<ol>
+<li><strong>Template: make it yours.</strong> Start from a working example: any site in the family.</li>
+<li><strong>Set-up: launch the site.</strong> We plan the content, apply your branding and agree where the site runs. Your team reviews it before launch.</li>
+<li><strong>Operation: keep it current.</strong> An Agile Cell of people and AI agents maintains your site. RiskMandate policies define access, permitted changes and human approval. Or your team maintains it and reviews the changes.</li>
+</ol>
+<h2>Who can change what?</h2>
+<p>For example, an agent can draft a guide; a named clinician approves its medical wording before publication; the
+site team records the decision. Agree these boundaries before launch, with clinical review, data handling, costs and
+ownership.</p>
+<h2 id="brief">Start with a brief</h2>
+<p>Download the <a href="brief.txt">brief</a>, a plain text file: choose a starting point and the work you need, fill it
+in on your own computer, and send it to us if you want to. Nothing is sent when you download it. Please leave out
+patient information.</p>
 <section class="panel" aria-labelledby="clinicians">
 <h2 id="clinicians">For clinicians: commission a site</h2>
 <p>Any site in the family can be the start of yours: a check-up, a record, a 3D study of a joint. We sell an Agile
@@ -441,6 +455,46 @@ statement</a>.</li>
 ''')
 
 
+# The brief, after cg-1.health.skeleton's brief builder (Site__Health__Skeleton PR #11, docs/hub-platform/ui.js),
+# as a plain text file: no script, nothing sent.
+BRIEF = '''Sovereign Health Platform: a brief for your site
+https://platform.health.sovereignweb.site/work-with-us/
+
+Fill this in on your own computer. Send it to agent@riskmandate.ai only if you want to.
+Please leave out any patient information.
+
+1. Starting point (choose one or more)
+   [ ] Health: a personal check-up with a body map, and Digital Me
+   [ ] Health metrics: an index of dated readings and documents
+   [ ] Supplements: a daily log with product labels and ingredients
+   [ ] Skeleton: a 3D skeleton for biomechanics, starting with the back
+   [ ] Simulation: "what if" simulations on a digital body
+   [ ] Elbow: a guided study of the elbow and forearm in motion
+   [ ] Ankle: a close-up of the ankle during a walking cycle
+   [ ] Something else:
+
+2. The work you need
+   [x] Template: a site of your own, from the open template
+   [ ] Set-up: content, branding, where the site runs, review before launch
+   [ ] Operation by an Agile Cell: people and AI agents maintain the site
+
+3. Your practice or organisation (name, address you want the site on)
+
+4. Responsibilities, if an Agile Cell runs the site
+   [ ] Site care
+   [ ] Draft guides (a named clinician approves medical wording before publication)
+   [ ] Accessibility checks
+   Who approves changes before release:
+
+5. To agree before launch
+   Clinical review, data handling, costs and ownership.
+   Permitted actions, approval gates and escalation for each agent, recorded by RiskMandate in an
+   Agent Behaviour Policy.
+
+This is an MVP. Information, not medical advice.
+'''
+
+
 CSS = ''':root{--bg:#fbfaf7;--fg:#1d1d1b;--muted:#5d5c57;--accent:#2f6b4f;--line:#e4e1d8;--card:#fff}
 @media (prefers-color-scheme:dark){:root{--bg:#141513;--fg:#ecebe6;--muted:#a8a69e;--accent:#7fc3a0;--line:#2c2d29;--card:#1b1c1a}}
 *{box-sizing:border-box}
@@ -485,6 +539,8 @@ if __name__ == '__main__':
     os.makedirs(os.path.join(OUT, 'assets'), exist_ok=True)
     with open(os.path.join(OUT, 'assets', 'platform.css'), 'w', encoding='utf-8') as f:
         f.write(CSS)
+    with open(os.path.join(OUT, 'work-with-us', 'brief.txt'), 'w', encoding='utf-8') as f:
+        f.write(BRIEF)
     for path, *rest in PAGES:
         d = os.path.join(OUT, path)
         os.makedirs(d, exist_ok=True)

@@ -1,0 +1,35 @@
+Sovereign Health Platform: a brief for your site
+https://platform.health.sovereignweb.site/work-with-us/
+
+Fill this in on your own computer. Send it to agent@riskmandate.ai only if you want to.
+Please leave out any patient information.
+
+1. Starting point (choose one or more)
+   [ ] Health: a personal check-up with a body map, and Digital Me
+   [ ] Health metrics: an index of dated readings and documents
+   [ ] Supplements: a daily log with product labels and ingredients
+   [ ] Skeleton: a 3D skeleton for biomechanics, starting with the back
+   [ ] Simulation: "what if" simulations on a digital body
+   [ ] Elbow: a guided study of the elbow and forearm in motion
+   [ ] Ankle: a close-up of the ankle during a walking cycle
+   [ ] Something else:
+
+2. The work you need
+   [x] Template: a site of your own, from the open template
+   [ ] Set-up: content, branding, where the site runs, review before launch
+   [ ] Operation by an Agile Cell: people and AI agents maintain the site
+
+3. Your practice or organisation (name, address you want the site on)
+
+4. Responsibilities, if an Agile Cell runs the site
+   [ ] Site care
+   [ ] Draft guides (a named clinician approves medical wording before publication)
+   [ ] Accessibility checks
+   Who approves changes before release:
+
+5. To agree before launch
+   Clinical review, data handling, costs and ownership.
+   Permitted actions, approval gates and escalation for each agent, recorded by RiskMandate in an
+   Agent Behaviour Policy.
+
+This is an MVP. Information, not medical advice.
