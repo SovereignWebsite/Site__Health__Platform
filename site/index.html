@@ -2,106 +2,86 @@
 <html lang="en-GB">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Platform</title>
-<meta name="description" content="The Sovereignty Health platform: the templates, the agents and the setup it offers, moved out of the health hub. Client-side only; no person's data in the repository.">
+<title>Sovereign Health Platform</title>
+<meta name="description" content="How the health family is built: your data in your own Google Drive, one open template with a frozen API, reviewed and attested changes. And how to get your own.">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="Platform">
+<meta property="og:site_name" content="Sovereign Health Platform">
 <meta property="og:locale" content="en_GB">
 <meta property="og:url" content="https://platform.health.sovereignweb.site/">
-<meta property="og:title" content="Platform">
-<meta property="og:description" content="The Sovereignty Health platform: the templates, the agents and the setup it offers, moved out of the health hub. Client-side only; no person's data in the repository.">
+<meta property="og:title" content="Sovereign Health Platform">
+<meta property="og:description" content="How the health family is built: your data in your own Google Drive, one open template with a frozen API, reviewed and attested changes. And how to get your own.">
 <meta property="og:image" content="https://platform.health.sovereignweb.site/assets/share/card-1200x630.jpg">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Platform">
+<meta property="og:image:alt" content="Sovereign Health Platform: how the health family is built, and how to get your own">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Platform">
-<meta name="twitter:description" content="The Sovereignty Health platform: the templates, the agents and the setup it offers, moved out of the health hub. Client-side only; no person's data in the repository.">
+<meta name="twitter:title" content="Sovereign Health Platform">
+<meta name="twitter:description" content="How the health family is built: your data in your own Google Drive, one open template with a frozen API, reviewed and attested changes. And how to get your own.">
 <meta name="twitter:image" content="https://platform.health.sovereignweb.site/assets/share/card-1200x630.jpg">
 <link rel="canonical" href="https://platform.health.sovereignweb.site/">
-<style>
-:root{--bg:#fbfaf7;--fg:#1d1d1b;--muted:#5d5c57;--accent:#2f6b4f;--line:#e4e1d8}
-@media (prefers-color-scheme:dark){:root{--bg:#141513;--fg:#ecebe6;--muted:#a8a69e;--accent:#7fc3a0;--line:#2c2d29}}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:18px/1.6 system-ui,-apple-system,Segoe UI,sans-serif}
-main{max-width:44rem;margin:0 auto;padding:10vh 1rem 4rem}
-.skip{position:absolute;left:-999px}.skip:focus{left:1rem;top:1rem}
-.mark{font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);font-weight:600}
-h1{font-size:clamp(2rem,6vw,3rem);line-height:1.1;margin:.4rem 0 1rem}
-p{color:var(--muted);margin:0 0 1rem}a{color:var(--accent)}
-footer{margin-top:3rem;padding-top:1rem;border-top:1px solid var(--line);font-size:.85rem;color:var(--muted)}
-/* The Sovereign Website credit on a customer's site: one small, muted control at the far top right that opens a
-   pop-up menu of the family links. Not a strip and not a menu bar: the site is about its owner (Dinis, 20 November
-   2026: "It needs to fundamentally be about the site and who is it about ... top right pop-up menu").
-   CSS only (details/summary), so no script and no CSP issue. It sits in the page's corner, above the owner's header;
-   a site whose own header uses that corner moves it with --family-top / --family-right.
-   To remove it, the owner sets one attribute: <html data-family-credit="off">. */
-.family-credit{--fam-fg:var(--family-fg,#5a5a5a);--fam-strong:var(--family-fg-strong,#111);--fam-bg:var(--family-bg,#fff);
-  position:absolute;top:var(--family-top,.4rem);right:var(--family-right,.75rem);z-index:50;font-size:.75rem;line-height:1.4}
-@media (prefers-color-scheme:dark){.family-credit{--fam-fg:var(--family-fg,#b5b5b5);--fam-strong:var(--family-fg-strong,#fff);--fam-bg:var(--family-bg,#1c1c1c)}}
-.family-credit summary{display:inline-flex;align-items:center;gap:.3rem;cursor:pointer;color:var(--fam-fg);list-style:none;min-height:24px;padding:.15rem .3rem;border-radius:4px}
-.family-credit summary::-webkit-details-marker{display:none}
-.family-credit summary::after{content:"";width:.35rem;height:.35rem;border:solid currentColor;border-width:0 1px 1px 0;transform:rotate(45deg) translateY(-2px)}
-.family-credit summary:hover,.family-credit summary:focus-visible,.family-credit[open] summary{color:var(--fam-strong)}
-.family-credit ul{position:absolute;right:0;top:100%;margin:.25rem 0 0;padding:.35rem 0;list-style:none;min-width:11rem;
-  background:var(--fam-bg);border:1px solid rgba(127,127,127,.3);border-radius:6px;box-shadow:0 4px 16px rgba(0,0,0,.12)}
-.family-credit a{display:block;padding:.3rem .8rem;min-height:24px;color:var(--fam-fg);text-decoration:none}
-.family-credit a:hover,.family-credit a:focus-visible{color:var(--fam-strong);background:rgba(127,127,127,.1)}
-.family-credit .family-gap{border-bottom:1px solid rgba(127,127,127,.25);padding-bottom:.3rem;margin-bottom:.3rem}
-[data-family-credit="off"] .family-credit{display:none}
-@media print{.family-credit{display:none}}
-.top{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem 1.5rem;max-width:44rem;margin:0 auto;padding:2.2rem 1rem 0}
-.top .name{font-weight:600;color:var(--fg);text-decoration:none}
-.own{display:flex;gap:1rem;margin-left:auto;font-size:.95rem}
-.own a,.site-links a{color:var(--accent);font-weight:600}
-.site-links{display:flex;flex-wrap:wrap;gap:.25rem 1.25rem;margin-bottom:.8rem;font-size:.95rem}
-@media (max-width:40rem){.own{margin:0;width:100%}}
-h2{font-size:1.25rem;margin:2rem 0 .5rem}ol,ul.plain{color:var(--muted);padding-left:1.2rem}li{margin:.35rem 0}
-pre{background:rgba(127,127,127,.1);padding:.8rem 1rem;border-radius:6px;white-space:pre-wrap;font-size:.9rem;color:var(--fg)}
-code{font-size:.9em}main a,main code{overflow-wrap:anywhere}
-@media (max-width:599px){footer,.family-credit,.family,.site-links{font-size:15px}}
-</style>
+<link rel="stylesheet" href="family/health-family.css">
+<link rel="stylesheet" href="assets/platform.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<details class="family-credit">
-  <summary>Sovereign Website</summary>
-  <ul>
-    <li><a href="/start/">Start here</a></li>
-    <li><a href="/agents/">Use with your AI</a></li>
-    <li class="family-gap"><a href="/admin/">How this site was made</a></li>
-    <li><a href="https://sovereignwebsite.ai/">Sovereign Website</a></li>
-    <li><a href="https://sovereignwebsite.org/">Principles</a></li>
-    <li><a href="https://sovereignwebsite.site/">Hosted</a></li>
-    <li><a href="https://hub.sovereignweb.site/">Hub</a></li>
-    <li><a href="https://agents.sovereignweb.site/">Agents</a></li>
-    <li><a href="https://vault.sovereignwebsite.site/">Vault</a></li>
-    <li><a href="https://agenticcells.ai/">AgentiCCells</a></li>
-    <li><a href="https://riskmandate.ai/">RiskMandate</a></li>
-    <li><a href="https://newsroom.sgit.ai/">Newsroom</a></li>
-  </ul>
-</details>
+<nav class="health-sites" aria-label="Health family" data-health-family><a href="https://health.sovereignweb.site/">Health</a><a href="https://metrics.health.sovereignweb.site/">Health metrics</a><a href="https://supplements.health.sovereignweb.site/">Supplements</a><a href="https://skeleton.health.sovereignweb.site/">Skeleton</a><a href="https://simulation.health.sovereignweb.site/">Simulation</a><a href="https://elbow.health.sovereignweb.site/">Elbow</a><a href="https://ankle.health.sovereignweb.site/">Ankle</a></nav>
 <header class="top">
-  <a class="name" href="/">Platform</a>
-  <nav class="own" aria-label="This site">
-    <a href="/start/">Start here</a>
-    <a href="/agents/">Use with your AI</a>
-  </nav>
+  <a class="name" href="./">Sovereign Health Platform</a>
+  <nav class="own" aria-label="This site"><a href="./" aria-current="page">Home</a><a href="your-data/">Your data</a><a href="template/">The template</a><a href="agents/">Agents</a><a href="proof/">Proof</a><a href="cast/">The cast</a><a href="lab/">Research lab</a><a href="my-knee-score/">My Knee Score</a><a href="work-with-us/">Work with us</a><a href="get-your-own/">Get your own</a></nav>
 </header>
 <main id="main">
-<div class="mark">platform.health.sovereignweb.site</div>
-<h1>Platform</h1>
-<p>The Sovereignty Health platform: the templates, the agents and the setup it offers, moved out of the health hub. Client-side only; no person's data in the repository.</p>
-<p>This site was made by one request to the Sovereign Website pipeline. Its files, its history and its address are in a repository its owner controls, and can move anywhere.</p>
-<footer>
-<nav class="site-links" aria-label="About this site">
-  <a href="/start/">Start here</a>
-  <a href="/agents/">Use with your AI</a>
-  <a href="/admin/">How this site was made</a>
-  <a href="/policy/">How this site is governed</a>
-</nav>
-A sovereign website, made with the <a href="https://sovereignwebsite.org/">open pattern</a>. Source: <a href="https://github.com/SovereignWebsite/Site__Health__Platform">github.com/SovereignWebsite/Site__Health__Platform</a>.</footer>
+<p class="mvp"><strong>An MVP.</strong> This is a template, powered by <a href="https://riskmandate.ai/">RiskMandate</a> and
+<a href="https://sovereignwebsite.ai/">Sovereign Website</a>. The real versions need to be driven by websites and doctors. <a href="my-knee-score/">See the first example</a>.</p>
+<p class="mark">The health family, explained</p>
+<h1>Health sites you own, built in the open</h1>
+
+<div class="steps">
+  <a href="template/"><span>01 · Template</span><strong>Choose the experience</strong>Start with a check-up, records or a joint study.</a>
+  <a href="get-your-own/"><span>02 · Set-up</span><strong>Make it your own</strong>Plan your branding, questions and Google connection.</a>
+  <a href="agents/"><span>03 · Agile Cell</span><strong>Choose who does what</strong>Agree the tasks, permissions and human review.</a>
+</div>
+<p class="next"><a href="work-with-us/#clinicians">For clinicians →</a> <a href="my-knee-score/">Explore the case study</a></p>
+
+<p class="lead">The health family brings together websites for looking after your own health. Those that keep records keep
+them in your own Google Drive, not on our servers. They reuse the code of one open template, are built by a team of
+people and AI agents, and every change is signed, reviewed and checked before it goes live.</p>
+<p>This site explains how it is all made, and how you, your clinic or your organisation can have your own.</p>
+<h2>How the family fits together</h2>
+<ul class="sites">
+<li><strong>Wellness</strong>: the check-up questions, on a site of their own (coming, at wellness.health.sovereignweb.site).</li>
+<li><strong><a href="https://health.sovereignweb.site/">Health</a></strong>: the hub, with Digital Me, which combines everything and shows how it fits together.</li>
+<li><strong>The body-part sites</strong>: <a href="https://skeleton.health.sovereignweb.site/">Skeleton</a>, <a href="https://simulation.health.sovereignweb.site/">Simulation</a>, <a href="https://elbow.health.sovereignweb.site/">Elbow</a> <a href="https://ankle.health.sovereignweb.site/">Ankle</a> and <a href="https://shoulder.health.sovereignweb.site/">Shoulder</a>.</li>
+<li><strong>Your records</strong>: <a href="https://metrics.health.sovereignweb.site/">Health metrics</a> and <a href="https://supplements.health.sovereignweb.site/">Supplements</a>.</li>
+<li><strong>The platform</strong>: this site, which explains it all and sells it.</li>
+</ul>
+<h2>The platform in action: My Knee Score</h2>
+<p>My Knee Score is the first example of the platform being used in action: <a href="my-knee-score/">read the case study</a>.</p>
+<h2>Every site in the family</h2>
+<ul class="sites"><li><strong><a href="https://health.sovereignweb.site/">Health</a></strong>: A short health check-up you keep yourself: compare check-ups over time, with your record in your own Google Drive, not on our servers.</li><li><strong><a href="https://metrics.health.sovereignweb.site/">Health metrics</a></strong>: A personal health data repository: your files and records, kept in your own Google Drive, with a Google sign-in.</li><li><strong><a href="https://supplements.health.sovereignweb.site/">Supplements</a></strong>: Keep a record of the supplements you take, with photos and a daily log, in your own Google Drive, with a Google sign-in.</li><li><strong><a href="https://skeleton.health.sovereignweb.site/">Skeleton</a></strong>: A 3D skeleton viewer for biomechanics, starting with the back. Client-side only; no person&#x27;s data in the repository.</li><li><strong><a href="https://simulation.health.sovereignweb.site/">Simulation</a></strong>: &quot;What if&quot; simulations on a digital body: limitations in, stress points and side effects out. Client-side only; no person&#x27;s data in the repository.</li><li><strong><a href="https://elbow.health.sovereignweb.site/">Elbow</a></strong>: Zoomed-in 3D diagrams and animations of the elbow and arm, for biomechanics. Client-side only; no person&#x27;s data in the repository.</li><li><strong><a href="https://ankle.health.sovereignweb.site/">Ankle</a></strong>: Zoomed-in 3D diagrams and animations of the ankle, for biomechanics. Client-side only; no person&#x27;s data in the repository.</li></ul>
+<h2>How it is made</h2>
+<ul class="cards">
+<li><a href="your-data/">Your data stays yours</a><span>Google sign-in; your records in your own Drive; what each site does and does not keep.</span></li>
+<li><a href="template/">The template and its frozen API</a><span>One open template; released versions never change; each site pins a reviewed one.</span></li>
+<li><a href="agents/">Agents</a><span>Sites written for people and for AI agents, and how agent access works.</span></li>
+<li><a href="proof/">Proof</a><span>Signed commits, code reviews, security attestations, and the rules the agents follow.</span></li>
+<li><a href="cast/">The cast</a><span>Digital Me and the body models the sites share.</span></li>
+<li><a href="lab/">Research lab</a><span>Where we push the technology and try ideas in the open.</span></li>
+</ul>
+<h2>Have your own</h2>
+<p>We sell three things: the <strong>template</strong> (a site of your own, on your own address), the
+<strong>agents</strong> (the team that builds and looks after it) and the <strong>set-up</strong>.
+See <a href="work-with-us/">Work with us</a> and <a href="get-your-own/">Get your own</a>.</p>
 </main>
+<footer class="foot">
+<p>The platform of the health family: <a href="https://health.sovereignweb.site/">Health</a> is where you start a check-up.
+Technology by <a href="https://riskmandate.ai/">RiskMandate</a>. Sponsored by OmKneeHealth.
+Information, not medical advice. This site has no sign-in, no forms and no visit counting, and stores nothing about you
+(<a href="privacy/">privacy</a>).
+<a href="mailto:agent@riskmandate.ai">Contact us</a>.</p>
+<p><a href="start/">Start here (for the owner)</a> &middot; <a href="admin/">How this site was made</a> &middot; <a href="policy/">How this site is governed</a> &middot; <a href="llms.txt">llms.txt</a> &middot; <a href="https://github.com/SovereignWebsite/Site__Health__Platform">Source</a></p>
+</footer>
 </body>
 </html>
