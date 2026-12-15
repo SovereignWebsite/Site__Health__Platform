@@ -37,8 +37,10 @@
 <h1>Every change, signed, reviewed and checked</h1>
 <p class="lead">AI agents build and look after these sites, under rules you can read, with a record you can check.</p>
 <h2>Signed</h2>
-<p>Every commit is signed with the agent's own published key and names the agent and its session. The live keys are
-in the Sovereign Website <a href="https://github.com/SovereignWebsite/SovereignWebsite__IaC/blob/dev/team/keys.json">key list</a>.</p>
+<p>Every commit is signed with the agent's own key and names the agent and its session. Each site's agents publish
+their public keys in that site's <code>site/keys/</code> folder (this site's:
+<a href="https://github.com/SovereignWebsite/Site__Health__Platform/tree/dev/site/keys">site/keys/</a>); the Sovereign Website factory keeps its
+own list of live keys in <a href="https://github.com/SovereignWebsite/SovereignWebsite__IaC/blob/dev/team/keys.json">team/keys.json</a>.</p>
 <h2>Reviewed and attested</h2>
 <ul>
 <li><strong>Code review:</strong> a reviewer agent reads each change on its own branch before it reaches the working
@@ -54,16 +56,19 @@ fails, nothing is published.</li>
 <p>The agents work under a written Agent Behaviour Policy: which files they may change, which branch, what needs the
 owner's yes first (the policy itself, the pipeline, the address, the agents' own instructions). No agent pushes to
 the main branch; none prints or stores a key, names a private person without consent, or invents a fact, a price or a
-customer. Each site publishes its policy as <code>policy/abp.json</code>, for example
-<a href="https://health.sovereignweb.site/policy/abp.json">Health's</a>.</p>
+customer. Each site publishes its policy as <code>policy/abp.json</code> and explains it in plain English, for example
+<a href="https://health.sovereignweb.site/policy/">Health's</a>; this site's is <a href="../policy/">here</a>.</p>
 <h2>Made in the open</h2>
-<p>Each site began as a request in the Sovereign Website factory, and its repository holds every file and every
-change. The health family's repositories are public on <a href="https://github.com/SovereignWebsite">GitHub</a>.</p>
+<p>Health began as one request in the Sovereign Website factory (<a href="https://health.sovereignweb.site/admin/">How
+Health was made</a>), and this site's first files came from the same factory
+(<a href="https://github.com/SovereignWebsite/SovereignWebsite__IaC">SovereignWebsite__IaC</a>). Each repository holds every file and every change;
+the health family's are public on <a href="https://github.com/SovereignWebsite">GitHub</a>.</p>
 </main>
 <footer class="foot">
 <p>The platform of the health family: <a href="https://health.sovereignweb.site/">Health</a> is where you start a check-up.
 Technology by <a href="https://riskmandate.ai/">RiskMandate</a>. Sponsored by OmKneeHealth.
-Information, not medical advice. This site has no sign-in, no forms and no visit counting, and stores nothing about you.
+Information, not medical advice. This site has no sign-in, no forms and no visit counting, and stores nothing about you
+(<a href="../privacy/">privacy</a>).
 <a href="mailto:agent@riskmandate.ai">Contact us</a>.</p>
 <p><a href="../start/">Start here (for the owner)</a> &middot; <a href="../admin/">How this site was made</a> &middot; <a href="../policy/">How this site is governed</a> &middot; <a href="../llms.txt">llms.txt</a> &middot; <a href="https://github.com/SovereignWebsite/Site__Health__Platform">Source</a></p>
 </footer>

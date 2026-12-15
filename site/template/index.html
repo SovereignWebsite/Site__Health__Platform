@@ -37,8 +37,8 @@
 <h1>One template, a frozen API</h1>
 <p class="lead">Every site in the family starts from one open template, the
 <a href="https://health-check.template.sovereignweb.site/">health check</a>
-(<a href="https://github.com/SovereignWebsite/Site__Template__Health-Check">source</a>). Health is a white label of it; the other sites reuse its
-code.</p>
+(<a href="https://github.com/SovereignWebsite/Site__Template__Health-Check">source</a>). Health is a white label of it; the other sites reuse its code at pinned, reviewed commits
+(<a href="https://github.com/SovereignWebsite/AgileCell__Service__Health/blob/dev/charter.md">cell charter</a>).</p>
 <h2>The one rule</h2>
 <p>The template publishes its reusable code at <code>/api/v0/v0.N/</code>. Anything named <code>latest</code> moves;
 everything else is written once and never changed. A released version is frozen: its
@@ -51,8 +51,9 @@ manifest. A change is a new version.</p>
 <li>A site copies that exact version byte for byte, pins it, and checks the hashes.</li>
 <li>Only a pin that was reviewed and attested goes live.</li>
 </ol>
-<p>Each version folder holds everything it imports, including its own copy of the Google library, so two versions
-never share a file and a pinned version keeps working when newer ones appear.</p>
+<p>Each version folder holds everything it imports, including its own copy of the Google library (G17), so two
+versions never share a file and a pinned version keeps working when newer ones appear (the
+<a href="https://github.com/SovereignWebsite/Site__Template__Health-Check/blob/dev/docs/api-guide.md">API guide</a>, "Self-contained versions").</p>
 <h2>Read more</h2>
 <ul>
 <li><a href="https://health-check.template.sovereignweb.site/api/">The API and its versions</a></li>
@@ -62,7 +63,8 @@ never share a file and a pinned version keeps working when newer ones appear.</p
 <footer class="foot">
 <p>The platform of the health family: <a href="https://health.sovereignweb.site/">Health</a> is where you start a check-up.
 Technology by <a href="https://riskmandate.ai/">RiskMandate</a>. Sponsored by OmKneeHealth.
-Information, not medical advice. This site has no sign-in, no forms and no visit counting, and stores nothing about you.
+Information, not medical advice. This site has no sign-in, no forms and no visit counting, and stores nothing about you
+(<a href="../privacy/">privacy</a>).
 <a href="mailto:agent@riskmandate.ai">Contact us</a>.</p>
 <p><a href="../start/">Start here (for the owner)</a> &middot; <a href="../admin/">How this site was made</a> &middot; <a href="../policy/">How this site is governed</a> &middot; <a href="../llms.txt">llms.txt</a> &middot; <a href="https://github.com/SovereignWebsite/Site__Health__Platform">Source</a></p>
 </footer>

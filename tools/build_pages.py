@@ -102,7 +102,8 @@ def page(path, title, desc, mark, h1, body):
 <footer class="foot">
 <p>The platform of the health family: <a href="https://health.sovereignweb.site/">Health</a> is where you start a check-up.
 Technology by <a href="https://riskmandate.ai/">RiskMandate</a>. Sponsored by OmKneeHealth.
-Information, not medical advice. This site has no sign-in, no forms and no visit counting, and stores nothing about you.
+Information, not medical advice. This site has no sign-in, no forms and no visit counting, and stores nothing about you
+(<a href="{rel(depth, 'privacy/')}">privacy</a>).
 <a href="mailto:{MAIL}">Contact us</a>.</p>
 <p><a href="{rel(depth, 'start/')}">Start here (for the owner)</a> &middot; <a href="{rel(depth, 'admin/')}">How this site was made</a> &middot; <a href="{rel(depth, 'policy/')}">How this site is governed</a> &middot; <a href="{rel(depth, 'llms.txt')}">llms.txt</a> &middot; <a href="{GH}/Site__Health__Platform">Source</a></p>
 </footer>
@@ -116,6 +117,10 @@ PAGES = []
 
 def add(path, title, desc, mark, h1, body):
     PAGES.append((path, title, desc, mark, h1, body))
+
+
+def llms_links():
+    return ', '.join(f'<a href="{e(x["url"])}llms.txt">{e(x["name"])}</a>' for x in FAMILY if x.get('live'))
 
 
 def fam_list(depth):
@@ -156,7 +161,7 @@ add('your-data/', 'Your data stays yours',
     'Each health site keeps your records in your own Google Drive, through a Google sign-in. No server of ours holds '
     'health data.',
     'Your data', 'Your data stays yours',
-    '''
+    f'''
 <p class="lead">On the health sites that keep records (Health, Health metrics and Supplements), you sign in with
 Google and your records are written to your own Google Drive. No server of ours holds your health data.</p>
 <h2>How it works</h2>
@@ -165,7 +170,7 @@ Google and your records are written to your own Google Drive. No server of ours 
 through the Google cell's browser library (G17). What you enter goes to your Drive, not to us.</li>
 <li><strong>Each site keeps its own data.</strong></li>
 <li><strong>You can leave.</strong> You can remove a site's access from your Google account at any time.</li>
-<li><strong>The 3D sites keep nothing.</strong> Skeleton, Elbow and Ankle run in your browser, and their repositories hold no person's data.</li>
+<li><strong>The 3D sites run in your browser.</strong> Skeleton, Simulation, Elbow and Ankle are client-side only, and their repositories hold no person's data.</li>
 </ul>
 <h2>What is counted, exactly</h2>
 <p>We would rather be exact than say "no tracking". Health counts visits: a country taken from your browser's time
@@ -175,7 +180,8 @@ page</a> says what is counted and how to clear it. Each site's own privacy page 
 This platform site counts nothing.</p>
 <h2>Still your health data</h2>
 <p>Health data in your own Drive is still special category data under UK GDPR, and each site's privacy page says so.
-Repositories, tests and demos use fictional data only.</p>
+Repositories, tests and demos use fictional data only (the
+<a href="https://github.com/SovereignWebsite/AgileCell__Service__Health/blob/dev/charter.md">cell charter</a>).</p>
 ''')
 
 add('template/', 'The template and its frozen API',
@@ -185,8 +191,8 @@ add('template/', 'The template and its frozen API',
     f'''
 <p class="lead">Every site in the family starts from one open template, the
 <a href="https://health-check.template.sovereignweb.site/">health check</a>
-(<a href="{GH}/Site__Template__Health-Check">source</a>). Health is a white label of it; the other sites reuse its
-code.</p>
+(<a href="{GH}/Site__Template__Health-Check">source</a>). Health is a white label of it; the other sites reuse its code at pinned, reviewed commits
+(<a href="{GH}/AgileCell__Service__Health/blob/dev/charter.md">cell charter</a>).</p>
 <h2>The one rule</h2>
 <p>The template publishes its reusable code at <code>/api/v0/v0.N/</code>. Anything named <code>latest</code> moves;
 everything else is written once and never changed. A released version is frozen: its
@@ -199,8 +205,9 @@ manifest. A change is a new version.</p>
 <li>A site copies that exact version byte for byte, pins it, and checks the hashes.</li>
 <li>Only a pin that was reviewed and attested goes live.</li>
 </ol>
-<p>Each version folder holds everything it imports, including its own copy of the Google library, so two versions
-never share a file and a pinned version keeps working when newer ones appear.</p>
+<p>Each version folder holds everything it imports, including its own copy of the Google library (G17), so two
+versions never share a file and a pinned version keeps working when newer ones appear (the
+<a href="{GH}/Site__Template__Health-Check/blob/dev/docs/api-guide.md">API guide</a>, "Self-contained versions").</p>
 <h2>Read more</h2>
 <ul>
 <li><a href="https://health-check.template.sovereignweb.site/api/">The API and its versions</a></li>
@@ -212,9 +219,9 @@ add('agents/', 'Agents',
     'The health sites are written for people and for AI agents: how to use them with your own AI, and how agent '
     'access works.',
     'Agents', 'Sites for people, and for their agents',
-    '''
+    f'''
 <p class="lead">Each site is written for people and for AI agents. Each has an <code>llms.txt</code> that tells an
-agent what the site is and what to do, and a list of the agents that work on it.</p>
+agent what the site is and what to do: {llms_links()}.</p>
 <h2>Use a site with your AI</h2>
 <p>Paste this into any assistant that can read web pages, changing the address to the site you want:</p>
 <pre class="prompt">Read https://health.sovereignweb.site/llms.txt and follow the instructions for a visitor. Then answer my
@@ -225,7 +232,9 @@ owner in the same file.</p>
 <p>The template can let a person give an AI agent of their choice the key to their own encrypted data, for analysis
 they ask for. It is live as a demonstration on the template's own site:
 <a href="https://health-check.template.sovereignweb.site/agent-access/">Give an AI agent access to your data</a>.
-Whatever the agent decrypts goes to that agent's provider, and the page says so.</p>
+Whatever the agent decrypts goes to that agent's provider; the template's
+<a href="{GH}/Site__Template__Health-Check/blob/dev/docs/agent-access.md">guide for agents</a> tells them to be plain
+with the person about that.</p>
 <p>On the family sites it is off, and stays off until a named security review passes.</p>
 ''')
 
@@ -236,8 +245,10 @@ add('proof/', 'Proof',
     f'''
 <p class="lead">AI agents build and look after these sites, under rules you can read, with a record you can check.</p>
 <h2>Signed</h2>
-<p>Every commit is signed with the agent's own published key and names the agent and its session. The live keys are
-in the Sovereign Website <a href="{GH}/SovereignWebsite__IaC/blob/dev/team/keys.json">key list</a>.</p>
+<p>Every commit is signed with the agent's own key and names the agent and its session. Each site's agents publish
+their public keys in that site's <code>site/keys/</code> folder (this site's:
+<a href="{GH}/Site__Health__Platform/tree/dev/site/keys">site/keys/</a>); the Sovereign Website factory keeps its
+own list of live keys in <a href="{GH}/SovereignWebsite__IaC/blob/dev/team/keys.json">team/keys.json</a>.</p>
 <h2>Reviewed and attested</h2>
 <ul>
 <li><strong>Code review:</strong> a reviewer agent reads each change on its own branch before it reaches the working
@@ -253,12 +264,16 @@ fails, nothing is published.</li>
 <p>The agents work under a written Agent Behaviour Policy: which files they may change, which branch, what needs the
 owner's yes first (the policy itself, the pipeline, the address, the agents' own instructions). No agent pushes to
 the main branch; none prints or stores a key, names a private person without consent, or invents a fact, a price or a
-customer. Each site publishes its policy as <code>policy/abp.json</code>, for example
-<a href="https://health.sovereignweb.site/policy/abp.json">Health's</a>.</p>
+customer. Each site publishes its policy as <code>policy/abp.json</code> and explains it in plain English, for example
+<a href="https://health.sovereignweb.site/policy/">Health's</a>; this site's is <a href="../policy/">here</a>.</p>
 <h2>Made in the open</h2>
-<p>Each site began as a request in the Sovereign Website factory, and its repository holds every file and every
-change. The health family's repositories are public on <a href="{GH}">GitHub</a>.</p>
+<p>Health began as one request in the Sovereign Website factory (<a href="https://health.sovereignweb.site/admin/">How
+Health was made</a>), and this site's first files came from the same factory
+(<a href="{GH}/SovereignWebsite__IaC">SovereignWebsite__IaC</a>). Each repository holds every file and every change;
+the health family's are public on <a href="{GH}">GitHub</a>.</p>
 ''')
+
+SK = 'https://github.com/SovereignWebsite/Site__Health__Skeleton/blob/dev/site/assets'
 
 add('cast/', 'The cast',
     'Digital Me and the body models the health sites share: what each is, which site keeps it, and what it can and '
@@ -283,10 +298,15 @@ Health's first screen; the others are the parts the sites study in detail.</p>
 <p>They illustrate a reference body moving. They cannot establish the cause of an injury or how one person
 compensates for it. Information, not medical advice.</p>
 <h2>Open models, credited</h2>
-<p>We build on open work and credit it. The bones come from BodyParts3D, &copy; The Database Center for Life Science,
-licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC Attribution 4.0 International</a>
-(simplified, posed and recoloured). Movement comes from the CMU Graphics Lab Motion Capture Database
-(mocap.cs.cmu.edu), created with funding from NSF EIA-0196217.</p>
+<p>We build on open work and credit it, as Skeleton records it in its licence files
+(<a href="https://github.com/SovereignWebsite/Site__Health__Skeleton/blob/dev/site/assets/models/LICENCES.json">models</a>, <a href="https://github.com/SovereignWebsite/Site__Health__Skeleton/blob/dev/site/assets/motion/LICENCES.json">motion</a>).</p>
+<ul>
+<li>BodyParts3D, &copy; The Database Center for Life Science licensed under
+<a href="https://creativecommons.org/licenses/by/4.0/">CC Attribution 4.0 International</a>. Simplified, regrouped,
+with illustrative transforms and colours.</li>
+<li>Carnegie Mellon University Graphics Lab Motion Capture Database: the data used in this project was obtained from
+mocap.cs.cmu.edu. The database was created with funding from NSF EIA-0196217.</li>
+</ul>
 ''')
 
 add('lab/', 'Research lab',
@@ -349,6 +369,8 @@ Here is what that means and how it goes.</p>
 <h2>What you need</h2>
 <ul>
 <li>A GitHub account (<a href="https://github.com/signup">github.com/signup</a>).</li>
+<li>A Google account, for the Google sign-in on your site.</li>
+<li>A domain name, if you want your site on an address of your own.</li>
 <li>An idea of what your site is for, and who it is for.</li>
 </ul>
 <h2>The steps</h2>
@@ -359,6 +381,24 @@ Here is what that means and how it goes.</p>
 <li><strong>Or let your AI do it.</strong> Ask your agent to make its own signing key and publish the public half in the site's <code>site/keys/</code>, as the site's <code>llms.txt</code> says. See <a href="../agents/">Agents</a>.</li>
 <li><strong>It is yours.</strong> Plain HTML in a repository you control, with no server code. You can move it anywhere, at any time.</li>
 </ol>
+''')
+
+
+add('privacy/', 'Privacy',
+    'This site has no sign-in, no forms and no visit counting, and stores nothing about you.',
+    'Privacy', 'Privacy',
+    f'''
+<p class="lead">This site keeps nothing about you.</p>
+<ul>
+<li>No sign-in, no forms, no cookies, no scripts and no visit counting.</li>
+<li>"Discuss your site" and "Contact us" open an email to <a href="mailto:{MAIL}">{MAIL}</a> in your own email
+program. Please leave out any patient information.</li>
+<li>The site is static files served by GitHub Pages, which, like any web host, receives your browser's request; see
+<a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub's privacy
+statement</a>.</li>
+</ul>
+<p>The health sites that keep records each have their own privacy page, for example
+<a href="https://health.sovereignweb.site/privacy/">Health's</a>.</p>
 ''')
 
 
@@ -387,7 +427,7 @@ ul.cards li{background:var(--card);border:1px solid var(--line);border-radius:10
 ul.cards li>a,ul.cards li>strong{display:block;font-weight:700;margin-bottom:.3rem}
 ul.cards li span{display:block;font-size:.95rem}
 code{font-size:.9em;background:var(--card);border:1px solid var(--line);border-radius:4px;padding:0 .25rem;overflow-wrap:anywhere}
-pre.prompt{white-space:pre-wrap;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:1rem;font-size:.9rem;color:var(--fg)}
+pre.prompt{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:1rem;font-size:.9rem;color:var(--fg)}
 table{border-collapse:collapse;width:100%;font-size:.95rem}
 caption{text-align:left;color:var(--muted);padding-bottom:.4rem}
 th,td{text-align:left;vertical-align:top;padding:.5rem .4rem;border-bottom:1px solid var(--line)}

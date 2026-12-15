@@ -23,7 +23,7 @@ ul.cards li{background:var(--card);border:1px solid var(--line);border-radius:10
 ul.cards li>a,ul.cards li>strong{display:block;font-weight:700;margin-bottom:.3rem}
 ul.cards li span{display:block;font-size:.95rem}
 code{font-size:.9em;background:var(--card);border:1px solid var(--line);border-radius:4px;padding:0 .25rem;overflow-wrap:anywhere}
-pre.prompt{white-space:pre-wrap;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:1rem;font-size:.9rem;color:var(--fg)}
+pre.prompt{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:1rem;font-size:.9rem;color:var(--fg)}
 table{border-collapse:collapse;width:100%;font-size:.95rem}
 caption{text-align:left;color:var(--muted);padding-bottom:.4rem}
 th,td{text-align:left;vertical-align:top;padding:.5rem .4rem;border-bottom:1px solid var(--line)}
