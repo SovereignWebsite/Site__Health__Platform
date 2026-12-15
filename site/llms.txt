@@ -6,8 +6,7 @@ This file is for AI agents and the people using them. The site is https://platfo
 
 ## The pages
 
-This is an MVP: a template powered by RiskMandate and Sovereign Website; the real versions are driven by the websites and doctors who own them.
-
+This is an MVP: a template powered by RiskMandate and Sovereign Website; the real versions need to be driven by websites and doctors.
 
 - https://platform.health.sovereignweb.site/ : the health family and what this site is for.
 - https://platform.health.sovereignweb.site/your-data/ : your records in your own Google Drive, and what each site counts.

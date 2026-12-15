@@ -60,6 +60,7 @@ def page(path, title, desc, mark, h1, body):
     card = BASE + 'assets/share/card-1200x630.jpg'
     nav = ''.join(
         f'<a href="{rel(depth, p)}"' + (' aria-current="page"' if p == path else '') + f'>{e(n)}</a>' for p, n in NAV)
+    mvp_link = '' if path == 'my-knee-score/' else f' <a href="{rel(depth, "my-knee-score/")}">See the first example</a>.'
     return f'''<!doctype html>
 <html lang="en-GB">
 <head>
@@ -96,8 +97,7 @@ def page(path, title, desc, mark, h1, body):
 </header>
 <main id="main">
 <p class="mvp"><strong>An MVP.</strong> This is a template, powered by <a href="https://riskmandate.ai/">RiskMandate</a> and
-<a href="https://sovereignwebsite.ai/">Sovereign Website</a>. The real versions are driven by the websites and the doctors
-who own them. <a href="{rel(depth, 'my-knee-score/')}">See the first example</a>.</p>
+<a href="https://sovereignwebsite.ai/">Sovereign Website</a>. The real versions need to be driven by websites and doctors.{mvp_link}</p>
 <p class="mark">{e(mark)}</p>
 <h1>{h1}</h1>
 {body.strip()}
@@ -358,11 +358,11 @@ platform: they decide what My Knee Score is; we show how the platform can carry 
 <h2>What the platform brought</h2>
 <ul>
 <li>A static, client-side site, with Google sign-in and each person's answers in their own Google Drive.</li>
-<li>Code reused from the open template at reviewed commits, a keeper agent, code review and security attestation before anything went live (see <a href="../proof/">Proof</a>).</li>
+<li>Code reused from the open template at reviewed commits, a keeper agent, code review and security attestation before each release (see <a href="../proof/">Proof</a>).</li>
 <li>A site written for agents too: its <a href="https://mykneescore.health.sovereignweb.site/llms.txt">llms.txt</a>.</li>
 </ul>
 <h2>Why it matters</h2>
-<p>This is an MVP. The real versions of sites like this are driven by the websites and the doctors who own them; the
+<p>This is an MVP. The real versions of sites like this need to be driven by websites and doctors; the
 platform is how they get one. <a href="../work-with-us/">Work with us</a>.</p>
 ''')
 
