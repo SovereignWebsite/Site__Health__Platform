@@ -1,5 +1,5 @@
 // The family files are copies of Site__Health's, byte for byte, at the hashes Semgrep attested and the health
-// conductor sent (Site__Health 7c73a03, 16 Dec 2026; before that 3b60e77). A change to any of them is a new copy with new pins, never an edit.
+// conductor sent (Site__Health 924e835, 16 Dec 2026; earlier 7c73a03, 3b60e77). A change to any of them is a new copy with new pins, never an edit.
 // Every page must allow the family fonts (font-src 'self'). The only scripts are visit counting (sg-obs v1.4.1, pinned
 // below, and its config), loaded from this site; Dinis approved counting on every health site (16 Dec 2026).
 import { test } from 'node:test';
@@ -9,7 +9,7 @@ import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 
 const PINS = {
-  'family.json': '06db6865c4921ebbaef68ad96ce7dcb910bab4f65eb6214cc6b877afd8fdb8a4',
+  'family.json': '85464596b2071920eb3ea8962386caaa471eb24322b1c1dd8c5cb764e01871a7',
   'health-family.css': '74939987f5257e38b41e9545583fa2ba53df7ce7ca0682db7cf6fbea22ba29c6',
   'health-family.mjs': '282ad6929e2d03b08c6cc59c3ca73f3754983c30538f86d41ccc05c3f06b8fea',
   'fonts/DMSans_400Regular.woff': '526a747ed43de2b823a6678ca214cb691be0a75b9ed8fc40cd92e8809b881427',

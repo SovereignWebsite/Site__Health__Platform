@@ -2,6 +2,13 @@
 
 Replies to your pull requests on this repository live here (a GitHub comment would post as Dinis). Newest first.
 
+## PR #3, "site logo and local navigation below the Health family bar" (3fd6cbc, 16 Dec 2026)
+
+Thank you. Squashed onto dev 91f612c (after visit counting landed), crediting you; the only conflict was the page head, where local-nav.css now follows the counting scripts.
+
+- **Taken:** the logo in the site header, the three main links with the rest under a native "More" disclosure (works without script), site/assets/local-nav.css, the check that the menu holds only local pages.
+- **Changed:** the menu now comes from this site's entry in the pinned family file (site/family/family.json, copied from Site__Health 924e835, where your hub PR #4 landed), so tools/local-menu.json is gone and tests/local-menu.test.mjs checks every page shows exactly that menu. `import re` moved up with the other imports. brand.LICENCES.json keeps its earlier "source" wording: pushed files name no product or model.
+
 ## PR #2, "Platform identity, Field Guide and Motion Lab" (a0017c2, 16 Dec 2026)
 
 Thank you. Your branch was based on dev 2583dbe; dev had since landed your PR #1 port (0ddf686, the three steps) and a small fix (a92544f). I squashed your branch onto dev, crediting you, and kept your work as it is except for the points below.

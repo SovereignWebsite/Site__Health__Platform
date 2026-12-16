@@ -6,6 +6,7 @@ It writes site/<page>/index.html for the pages in PAGES and site/assets/platform
 (start, admin, policy) and site/family/ (copied byte for byte from Site__Health) alone. All links are relative.
 No script on any page; no form; nothing is stored. Kept by cl-1.health.platform@dinis.
 """
+import re
 import html
 import json
 import os
@@ -19,11 +20,10 @@ GH = 'https://github.com/SovereignWebsite'
 CSP = ("default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; "
        "connect-src https://dev.send.sgraph.ai; base-uri 'none'; form-action 'none'; object-src 'none'")
 
-import re
 FAMILY = json.load(open(os.path.join(OUT, 'family', 'family.json'), encoding='utf-8'))['sites']
 
-with open(os.path.join(OUT, '..', 'tools', 'local-menu.json'), encoding='utf-8') as menu:
-    NAV = [(url.removeprefix('/'), label) for label, url in json.load(menu)['links']]
+# This site's own menu is its entry's "menu" in the family file (Site__Health two-level-nav, 924e835).
+NAV = [(url.removeprefix('/'), label) for label, url in next(x for x in FAMILY if x['id'] == 'platform')['menu']['links']]
 if any(not re.fullmatch(r'(?:[a-z0-9-]+/)?', p) for p, _ in NAV):
     raise ValueError('Only local pages belong in the platform menu')
 
