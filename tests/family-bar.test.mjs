@@ -49,3 +49,13 @@ nav[aria-label="Health family"] a{color:red}`;
   assert.equal(hits.length, 3);
   for (const [, body] of hits) assert.ok(body.split(';').some((d) => LOOK.test(d.split(':')[0].trim())));
 });
+
+test("this site's focus ring is never drawn on the family bar's links (review PL-R3)", () => {
+  for (const f of css) {
+    for (const [sel, body] of rules(readFileSync(join(root, 'site/assets', f), 'utf8'))) {
+      if (!/:focus-visible/.test(sel) || !/outline/.test(body)) continue;
+      // A focus rule must be scoped to this site's own parts, so it cannot reach the bar.
+      assert.ok(BAR.test(sel) === false && /(header|main|\.foot|\.family-credit|\.top|\.button)/.test(sel.replace(/body:has\([^)]*\)/, '')), `${f}: ${sel}`);
+    }
+  }
+});
