@@ -2,7 +2,7 @@
 <html lang="en-GB">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src https://dev.send.sgraph.ai; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Your data stays yours: Sovereign Health Platform</title>
 <meta name="description" content="Each health site keeps your records in your own Google Drive, through a Google sign-in. No server of ours holds health data.">
@@ -24,6 +24,8 @@
 <link rel="canonical" href="https://platform.health.sovereignweb.site/your-data/">
 <link rel="stylesheet" href="../family/health-family.css">
 <link rel="stylesheet" href="../assets/platform.css">
+<script defer src="../assets/obs/config.js"></script>
+<script defer src="../assets/obs/sg-obs.js"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -52,7 +54,8 @@ through the Google cell's browser library (G17). What you enter goes to your Dri
 zone, no health value in any event, and a random visitor id kept for 30 days and removed when
 your browser sends Do Not Track or Global Privacy Control. Its <a href="https://health.sovereignweb.site/privacy/">privacy
 page</a> says what is counted and how to clear it. Each site's own privacy page is the word for that site.
-This platform site counts nothing.</p>
+This platform site counts its visits the same way, with no health data at all (its
+<a href="../privacy/#counting">privacy page</a>).</p>
 <h2>Still your health data</h2>
 <p>Health data in your own Drive is still special category data under UK GDPR, and each site's privacy page says so.
 Repositories, tests and demos use fictional data only (the
@@ -61,8 +64,8 @@ Repositories, tests and demos use fictional data only (the
 <footer class="foot">
 <p>The platform of the health family: <a href="https://health.sovereignweb.site/">Health</a> is where you start a check-up.
 Technology by <a href="https://riskmandate.ai/">RiskMandate</a>. Sponsored by OmKneeHealth.
-Information, not medical advice. This site has no sign-in, no forms and no visit counting, and stores nothing about you
-(<a href="../privacy/">privacy</a>).
+Information, not medical advice. This site has no sign-in and no forms; it counts visits, with no health data and nothing that names you:
+<a href="../privacy/#counting">how</a>. <span data-sg-obs-panel></span>
 <a href="mailto:agent@riskmandate.ai">Contact us</a>.</p>
 <p><a href="../start/">Start here (for the owner)</a> &middot; <a href="../admin/">How this site was made</a> &middot; <a href="../policy/">How this site is governed</a> &middot; <a href="../llms.txt">llms.txt</a> &middot; <a href="https://github.com/SovereignWebsite/Site__Health__Platform">Source</a></p>
 </footer>

@@ -2,7 +2,7 @@
 <html lang="en-GB">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src https://dev.send.sgraph.ai; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>How this site is governed: Platform</title>
 <meta name="description" content="The Agent Behaviour Policy for this site: which agents may work on it, what they may change, and what is checked before anything is published.">
@@ -23,6 +23,8 @@
 <meta name="twitter:image" content="https://platform.health.sovereignweb.site/assets/share/card-1200x630.jpg">
 <link rel="canonical" href="https://platform.health.sovereignweb.site/policy/">
 <link rel="stylesheet" href="/policy/policy.css">
+<script defer src="/assets/obs/config.js"></script>
+<script defer src="/assets/obs/sg-obs.js"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -46,7 +48,7 @@
 <li>Every change goes to a working branch (dev). No agent may push to the main branch.</li>
 <li>Every change is signed with the keeper's own published key and names the agent and its session, so anyone can see who made it.</li>
 <li>Agents never print or store passwords, keys or tokens, never name a private person without their consent, and never invent a fact, a price or a customer.</li>
-<li>The site is plain files: no server, no cookies, no tracking.</li>
+<li>The site is plain files: no server and no cookies. It counts visits with a random visitor code and nothing that says who you are (<a href="../privacy/">what is counted</a>).</li>
 </ul>
 <h2>What is checked before anything is published</h2>
 <p>Each change runs through automatic checks. If any one fails, nothing is published:</p>
@@ -64,6 +66,7 @@
 
 <footer>
 A sovereign website, made with the <a href="https://sovereignwebsite.org/">open pattern</a>. Source: <a href="https://github.com/SovereignWebsite/Site__Health__Platform">github.com/SovereignWebsite/Site__Health__Platform</a>.
+<p>This site counts visits, with no health data and nothing that names you: <a href="/privacy/#counting">how</a>. <span data-sg-obs-panel></span></p>
 </footer>
 </main>
 </body>
