@@ -1,0 +1,44 @@
+{
+  "links": [
+    [
+      "Home",
+      "/"
+    ],
+    [
+      "Your data",
+      "/your-data/"
+    ],
+    [
+      "The template",
+      "/template/"
+    ],
+    [
+      "Agents",
+      "/agents/"
+    ],
+    [
+      "Proof",
+      "/proof/"
+    ],
+    [
+      "The cast",
+      "/cast/"
+    ],
+    [
+      "Research lab",
+      "/lab/"
+    ],
+    [
+      "My Knee Score",
+      "/my-knee-score/"
+    ],
+    [
+      "Work with us",
+      "/work-with-us/"
+    ],
+    [
+      "Get your own",
+      "/get-your-own/"
+    ]
+  ]
+}
