@@ -129,7 +129,7 @@ def page(path, title, desc, mark, h1, body):
 <footer class="foot">
 <p>The platform of the health family: <a href="https://health.sovereignweb.site/">Health</a> is where you start a check-up.
 Technology by <a href="https://riskmandate.ai/">RiskMandate</a>. Sponsored by OmKneeHealth.
-Information, not medical advice. This site has no sign-in and no forms; it counts visits, with no personal data:
+Information, not medical advice. This site has no sign-in and no forms; it counts visits, with no health data and nothing that names you:
 <a href="{rel(depth, 'privacy/')}#counting">how</a>. <span data-sg-obs-panel></span>
 <a href="mailto:{MAIL}">Contact us</a>.</p>
 <p><a href="{rel(depth, 'start/')}">Start here (for the owner)</a> &middot; <a href="{rel(depth, 'admin/')}">How this site was made</a> &middot; <a href="{rel(depth, 'policy/')}">How this site is governed</a> &middot; <a href="{rel(depth, 'llms.txt')}">llms.txt</a> &middot; <a href="{GH}/Site__Health__Platform">Source</a></p>
@@ -465,7 +465,7 @@ Here is what that means and how it goes.</p>
 
 
 add('privacy/', 'Privacy',
-    'This site has no sign-in and no forms. It counts visits, with no personal data, and you can see and pause it.',
+    'This site has no sign-in and no forms. It counts visits, with no health data and nothing that names you, and you can see and pause it.',
     'Privacy', 'Privacy',
     f'''
 <p class="lead">This site has no sign-in, no forms and no cookies. It counts its visits, and nothing else.</p>
