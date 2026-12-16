@@ -2,7 +2,7 @@
 <html lang="en-GB">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src https://dev.send.sgraph.ai; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Start here: Platform</title>
 <meta name="description" content="Where to start, for the owner of this site: connecting GitHub, the first change, and asking for more.">
@@ -23,6 +23,8 @@
 <meta name="twitter:image" content="https://platform.health.sovereignweb.site/assets/share/card-1200x630.jpg">
 <link rel="canonical" href="https://platform.health.sovereignweb.site/start/">
 <link rel="stylesheet" href="/start/start.css">
+<script defer src="/assets/obs/config.js"></script>
+<script defer src="/assets/obs/sg-obs.js"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -83,6 +85,7 @@
   <a href="/policy/">How this site is governed</a>
 </nav>
 A sovereign website, made with the <a href="https://sovereignwebsite.org/">open pattern</a>. Source: <a href="https://github.com/SovereignWebsite/Site__Health__Platform">github.com/SovereignWebsite/Site__Health__Platform</a>.
+<p>This site counts visits, with no personal data: <a href="/privacy/#counting">how</a>. <span data-sg-obs-panel></span></p>
 </footer>
 </main>
 </body>

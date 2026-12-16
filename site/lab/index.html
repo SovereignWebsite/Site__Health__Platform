@@ -2,7 +2,7 @@
 <html lang="en-GB">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src https://dev.send.sgraph.ai; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Research lab: Sovereign Health Platform</title>
 <meta name="description" content="The health family is a research lab: where we push the technology and try ideas in the open.">
@@ -24,6 +24,8 @@
 <link rel="canonical" href="https://platform.health.sovereignweb.site/lab/">
 <link rel="stylesheet" href="../family/health-family.css">
 <link rel="stylesheet" href="../assets/platform.css">
+<script defer src="../assets/obs/config.js"></script>
+<script defer src="../assets/obs/sg-obs.js"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -56,8 +58,8 @@ decide what it is.</p>
 <footer class="foot">
 <p>The platform of the health family: <a href="https://health.sovereignweb.site/">Health</a> is where you start a check-up.
 Technology by <a href="https://riskmandate.ai/">RiskMandate</a>. Sponsored by OmKneeHealth.
-Information, not medical advice. This site has no sign-in, no forms and no visit counting, and stores nothing about you
-(<a href="../privacy/">privacy</a>).
+Information, not medical advice. This site has no sign-in and no forms; it counts visits, with no personal data:
+<a href="../privacy/#counting">how</a>. <span data-sg-obs-panel></span>
 <a href="mailto:agent@riskmandate.ai">Contact us</a>.</p>
 <p><a href="../start/">Start here (for the owner)</a> &middot; <a href="../admin/">How this site was made</a> &middot; <a href="../policy/">How this site is governed</a> &middot; <a href="../llms.txt">llms.txt</a> &middot; <a href="https://github.com/SovereignWebsite/Site__Health__Platform">Source</a></p>
 </footer>

@@ -16,8 +16,8 @@ BASE = 'https://platform.health.sovereignweb.site/'
 SITE = 'Sovereign Health Platform'
 MAIL = 'agent@riskmandate.ai'
 GH = 'https://github.com/SovereignWebsite'
-CSP = ("default-src 'none'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; "
-       "form-action 'none'; object-src 'none'")
+CSP = ("default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; "
+       "connect-src https://dev.send.sgraph.ai; base-uri 'none'; form-action 'none'; object-src 'none'")
 
 FAMILY = json.load(open(os.path.join(OUT, 'family', 'family.json'), encoding='utf-8'))['sites']
 
@@ -91,6 +91,8 @@ def page(path, title, desc, mark, h1, body):
 <link rel="canonical" href="{url}">
 <link rel="stylesheet" href="{rel(depth, 'family/health-family.css')}">
 <link rel="stylesheet" href="{rel(depth, 'assets/platform.css')}">
+<script defer src="{rel(depth, 'assets/obs/config.js')}"></script>
+<script defer src="{rel(depth, 'assets/obs/sg-obs.js')}"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -110,8 +112,8 @@ def page(path, title, desc, mark, h1, body):
 <footer class="foot">
 <p>The platform of the health family: <a href="https://health.sovereignweb.site/">Health</a> is where you start a check-up.
 Technology by <a href="https://riskmandate.ai/">RiskMandate</a>. Sponsored by OmKneeHealth.
-Information, not medical advice. This site has no sign-in, no forms and no visit counting, and stores nothing about you
-(<a href="{rel(depth, 'privacy/')}">privacy</a>).
+Information, not medical advice. This site has no sign-in and no forms; it counts visits, with no personal data:
+<a href="{rel(depth, 'privacy/')}#counting">how</a>. <span data-sg-obs-panel></span>
 <a href="mailto:{MAIL}">Contact us</a>.</p>
 <p><a href="{rel(depth, 'start/')}">Start here (for the owner)</a> &middot; <a href="{rel(depth, 'admin/')}">How this site was made</a> &middot; <a href="{rel(depth, 'policy/')}">How this site is governed</a> &middot; <a href="{rel(depth, 'llms.txt')}">llms.txt</a> &middot; <a href="{GH}/Site__Health__Platform">Source</a></p>
 </footer>
@@ -197,7 +199,8 @@ through the Google cell's browser library (G17). What you enter goes to your Dri
 zone, no health value in any event, and a random visitor id kept for 30 days and removed when
 your browser sends Do Not Track or Global Privacy Control. Its <a href="https://health.sovereignweb.site/privacy/">privacy
 page</a> says what is counted and how to clear it. Each site's own privacy page is the word for that site.
-This platform site counts nothing.</p>
+This platform site counts its visits the same way, with no health data at all (its
+<a href="../privacy/#counting">privacy page</a>).</p>
 <h2>Still your health data</h2>
 <p>Health data in your own Drive is still special category data under UK GDPR, and each site's privacy page says so.
 Repositories, tests and demos use fictional data only (the
@@ -445,18 +448,55 @@ Here is what that means and how it goes.</p>
 
 
 add('privacy/', 'Privacy',
-    'This site has no sign-in, no forms and no visit counting, and stores nothing about you.',
+    'This site has no sign-in and no forms. It counts visits, with no personal data, and you can see and pause it.',
     'Privacy', 'Privacy',
     f'''
-<p class="lead">This site keeps nothing about you.</p>
+<p class="lead">This site has no sign-in, no forms and no cookies. It counts its visits, and nothing else.</p>
 <ul>
-<li>No sign-in, no forms, no cookies, no scripts and no visit counting.</li>
 <li>"Discuss your site" and "Contact us" open an email to <a href="mailto:{MAIL}">{MAIL}</a> in your own email
 program. Please leave out any patient information.</li>
 <li>The site is static files served by GitHub Pages, which, like any web host, receives your browser's request; see
 <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub's privacy
 statement</a>.</li>
 </ul>
+<h2 id="counting">Counting visits</h2>
+<p>Every page counts its visits, so we can see how the site is used. When you open a page, your browser sends one
+short note, and one more when you leave it. A note holds only:</p>
+<ul>
+<li>this site's name and the page's address, without anything after a <code>?</code> or <code>#</code>;</li>
+<li>a random number for this page load, kept in memory only and new on every page;</li>
+<li>a random visitor code (16 characters, 0 to 9 and a to f), made the first time this browser sends a note and kept
+in this browser's local storage as <code>sg.obs.vid</code> together with the day it was made, so we can tell a
+returning visitor from a new one without knowing who you are (it links this browser's visits to one another, so the
+notes are not anonymous, only free of who you are): it is not a cookie, it is not made from anything about you or
+your device, only the code is sent (never the day), a new one replaces it after 30 days, and another browser, a
+private window or clearing this site's data gives a new one;</li>
+<li>the name of the site that linked here, if any (not the page), or that you came from this site;</li>
+<li>whether the screen is a phone's, a tablet's or a computer's;</li>
+<li>a country, as two letters, estimated from your device's time zone (not your location; none if the time zone is
+not a country's);</li>
+<li>a campaign name, only if the link you followed carried one (<code>?via=</code> or <code>utm_campaign</code>), and
+whether the browser says it is automated;</li>
+<li>on leaving, how long the page was in view (in seconds, at most an hour) and how far you scrolled (in steps of a
+twentieth).</li>
+</ul>
+<p>Never your name, your email address or anything you write to us. Your browser seals each note to our counting key
+(AES-256-GCM, with the key wrapped by RSA-OAEP) before it leaves, and sends it to a write-only box in an encrypted
+vault at <code>dev.send.sgraph.ai</code>; only our counting can open it. Like any web request, it reaches that service
+from your internet connection, so the service sees the address (IP address) the request came from; the note itself
+holds no address. At most four notes and twenty events are sent from one page load.</p>
+<p>See for yourself: the <strong>What this page sent</strong> button at the foot of every page lists each note exactly
+as it was before it was sealed, and the one due when you leave. It also has a Pause switch: pausing stores
+<code>sg.obs.off</code> in this browser and deletes the visitor code, and nothing is sent from this device until you
+resume. If your browser sends Do Not Track or Global Privacy Control, nothing is sent at all, no visitor code is made,
+and any visitor code already stored is deleted.</p>
+<h2 id="device">On this device</h2>
+<ul>
+<li><code>sg.obs.vid</code>, once this browser has sent a visit note: the random visitor code above and the day it was
+made, and nothing else; replaced after 30 days.</li>
+<li><code>sg.obs.off</code>, only if you pause counting visits: <code>1</code>, and nothing else.</li>
+</ul>
+<p>Clearing this site's data in your browser removes them.</p>
 <p>The health sites that keep records each have their own privacy page, for example
 <a href="https://health.sovereignweb.site/privacy/">Health's</a>.</p>
 ''')
