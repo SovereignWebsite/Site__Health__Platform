@@ -5,13 +5,15 @@ Fill this in on your own computer. Send it to agent@riskmandate.ai only if you w
 Please leave out any patient information.
 
 1. Starting point (choose one or more)
-   [ ] Health: a personal check-up with a body map, and Digital Me
-   [ ] Health metrics: an index of dated readings and documents
-   [ ] Supplements: a daily log with product labels and ingredients
-   [ ] Skeleton: a 3D skeleton for biomechanics, starting with the back
-   [ ] Simulation: "what if" simulations on a digital body
-   [ ] Elbow: a guided study of the elbow and forearm in motion
-   [ ] Ankle: a close-up of the ankle during a walking cycle
+   [ ] Health: A short health check-up you keep yourself: compare check-ups over time, with your record in your own Google Drive, not on our servers
+   [ ] Wellness: Wellness in the Sovereignty Health family
+   [ ] Health metrics: A personal health data repository: your files and records, kept in your own Google Drive, with a Google sign-in
+   [ ] Supplements: Keep a record of the supplements you take, with photos and a daily log, in your own Google Drive, with a Google sign-in
+   [ ] Skeleton: A 3D skeleton viewer for biomechanics, starting with the back
+   [ ] Simulation: "What if" simulations on a digital body: limitations in, stress points and side effects out
+   [ ] Shoulder: Zoomed-in 3D diagrams and animations of the shoulder, for biomechanics
+   [ ] Elbow: Zoomed-in 3D diagrams and animations of the elbow and arm, for biomechanics
+   [ ] Ankle: Zoomed-in 3D diagrams and animations of the ankle, for biomechanics
    [ ] Something else:
 
 2. The work you need

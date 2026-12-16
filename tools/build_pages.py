@@ -16,17 +16,10 @@ BASE = 'https://platform.health.sovereignweb.site/'
 SITE = 'Sovereign Health Platform'
 MAIL = 'agent@riskmandate.ai'
 GH = 'https://github.com/SovereignWebsite'
-CSP = ("default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; "
+CSP = ("default-src 'none'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; "
        "form-action 'none'; object-src 'none'")
 
 FAMILY = json.load(open(os.path.join(OUT, 'family', 'family.json'), encoding='utf-8'))['sites']
-# Sites that serve HTTPS before Site__Health's family.json says so (the copy stays byte for byte). Simulation: the
-# conductor, 15 Dec 2026 23:04Z, "Simulation now has its certificate, so link it"; answered 200 at 23:05Z. Drop an entry
-# once family.json has live: true for it.
-LIVE_NOW = {'simulation'}
-for _s in FAMILY:
-    if _s['id'] in LIVE_NOW:
-        _s['live'] = True
 
 NAV = [('', 'Home'), ('your-data/', 'Your data'), ('template/', 'The template'), ('agents/', 'Agents'),
        ('proof/', 'Proof'), ('cast/', 'The cast'), ('lab/', 'Research lab'), ('my-knee-score/', 'My Knee Score'), ('work-with-us/', 'Work with us'),
@@ -42,12 +35,13 @@ def rel(depth, path):
 
 
 def family_bar():
-    # The family's seven sites, written at build time (the shared module leaves a filled nav alone). A site whose
+    # The family's sites, written at build time (the shared module leaves a filled nav alone). A site whose
     # live is false is shown but not linked, as the family README says.
     parts = []
     for s in FAMILY:
         if s.get('live'):
-            parts.append(f'<a href="{e(s["url"])}">{e(s["name"])}</a>')
+            cur = ' aria-current="page"' if s['id'] == 'platform' else ''
+            parts.append(f'<a href="{e(s["url"])}"{cur}>{e(s["name"])}</a>')
         else:
             parts.append(f'<span>{e(s["name"])} (soon)</span>')
     return '<nav class="health-sites" aria-label="Health family" data-health-family>' + ''.join(parts) + '</nav>'
@@ -123,12 +117,14 @@ def add(path, title, desc, mark, h1, body):
 
 
 def llms_links():
-    return ', '.join(f'<a href="{e(x["url"])}llms.txt">{e(x["name"])}</a>' for x in FAMILY if x.get('live'))
+    return ', '.join(f'<a href="{e(x["url"])}llms.txt">{e(x["name"])}</a>' for x in FAMILY if x.get('live') and x['id'] != 'platform')
 
 
 def fam_list(depth):
     items = []
     for s in FAMILY:
+        if s['id'] == 'platform':
+            continue
         name = f'<a href="{e(s["url"])}">{e(s["name"])}</a>' if s.get('live') else f'{e(s["name"])} (not open yet)'
         items.append(f'<li><strong>{name}</strong>: {e(s.get("about", ""))}</li>')
     return '<ul class="sites">' + ''.join(items) + '</ul>'
@@ -139,15 +135,15 @@ add('', SITE,
     'reviewed and attested changes. And how to get your own.',
     'The health family, explained', 'Health sites you own, built in the open',
     f'''
-<p class="lead">The health family is seven websites for looking after your own health. Those that keep records keep
+<p class="lead">The health family is nine websites for looking after your own health. Those that keep records keep
 them in your own Google Drive, not on our servers. They reuse the code of one open template, are built by a team of
 people and AI agents, and every change is signed, reviewed and checked before it goes live.</p>
 <p>This site explains how it is all made, and how you, your clinic or your organisation can have your own.</p>
 <h2>How the family fits together</h2>
 <ul class="sites">
-<li><strong>Wellness</strong>: the check-up questions, on a site of their own (coming, at wellness.health.sovereignweb.site).</li>
+<li><strong><a href="https://wellness.health.sovereignweb.site/">Wellness</a></strong>: the check-up questions, on a site of their own.</li>
 <li><strong><a href="https://health.sovereignweb.site/">Health</a></strong>: the hub, with Digital Me, which combines everything and shows how it fits together.</li>
-<li><strong>The body-part sites</strong>: <a href="https://skeleton.health.sovereignweb.site/">Skeleton</a>, <a href="https://simulation.health.sovereignweb.site/">Simulation</a>, <a href="https://elbow.health.sovereignweb.site/">Elbow</a> and <a href="https://ankle.health.sovereignweb.site/">Ankle</a>, with Shoulder to come.</li>
+<li><strong>The body-part sites</strong>: <a href="https://skeleton.health.sovereignweb.site/">Skeleton</a>, <a href="https://simulation.health.sovereignweb.site/">Simulation</a>, <a href="https://shoulder.health.sovereignweb.site/">Shoulder</a>, <a href="https://elbow.health.sovereignweb.site/">Elbow</a> and <a href="https://ankle.health.sovereignweb.site/">Ankle</a>.</li>
 <li><strong>Your records</strong>: <a href="https://metrics.health.sovereignweb.site/">Health metrics</a> and <a href="https://supplements.health.sovereignweb.site/">Supplements</a>.</li>
 <li><strong>The platform</strong>: this site, which explains it all and sells it.</li>
 </ul>
@@ -304,7 +300,7 @@ Health's first screen; the others are the parts the sites study in detail.</p>
 <tr><td>Ankle</td><td>Zoomed-in 3D diagrams and animations of the ankle.</td><td><a href="https://ankle.health.sovereignweb.site/">Ankle</a></td></tr>
 <tr><td>Elbow</td><td>Zoomed-in 3D diagrams and animations of the elbow and arm.</td><td><a href="https://elbow.health.sovereignweb.site/">Elbow</a></td></tr>
 <tr><td>Knee</td><td>The knee, from the Knee VR work.</td><td>Knee VR</td></tr>
-<tr><td>Shoulder</td><td>To come, with its own keeper.</td><td>To come</td></tr>
+<tr><td>Shoulder</td><td>Zoomed-in 3D diagrams and animations of the shoulder.</td><td><a href="https://shoulder.health.sovereignweb.site/">Shoulder</a></td></tr>
 </tbody>
 </table>
 <h2>What the models can and cannot show</h2>
@@ -464,14 +460,7 @@ Fill this in on your own computer. Send it to agent@riskmandate.ai only if you w
 Please leave out any patient information.
 
 1. Starting point (choose one or more)
-   [ ] Health: a personal check-up with a body map, and Digital Me
-   [ ] Health metrics: an index of dated readings and documents
-   [ ] Supplements: a daily log with product labels and ingredients
-   [ ] Skeleton: a 3D skeleton for biomechanics, starting with the back
-   [ ] Simulation: "what if" simulations on a digital body
-   [ ] Elbow: a guided study of the elbow and forearm in motion
-   [ ] Ankle: a close-up of the ankle during a walking cycle
-   [ ] Something else:
+{SITES}   [ ] Something else:
 
 2. The work you need
    [x] Template: a site of your own, from the open template
@@ -493,6 +482,8 @@ Please leave out any patient information.
 
 This is an MVP. Information, not medical advice.
 '''
+
+BRIEF = BRIEF.replace('{SITES}', ''.join(f'   [ ] {x["name"]}: {x["about"].split(". ")[0].rstrip(".")}\n' for x in FAMILY if x['id'] != 'platform'))
 
 
 CSS = ''':root{--bg:#fbfaf7;--fg:#1d1d1b;--muted:#5d5c57;--accent:#2f6b4f;--line:#e4e1d8;--card:#fff}
