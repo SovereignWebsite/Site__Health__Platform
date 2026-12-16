@@ -1,6 +1,7 @@
 // The family files are copies of Site__Health's, byte for byte, at the hashes Semgrep attested and the health
 // conductor sent (Site__Health 3b60e77, 16 Dec 2026). A change to any of them is a new copy with new pins, never an edit.
-// Every page that loads the family stylesheet must allow its fonts (font-src 'self'), and no page may run a script.
+// Every page must allow the family fonts (font-src 'self'). The only scripts are visit counting (sg-obs v1.4.0, pinned
+// below, and its config), loaded from this site; Dinis approved counting on every health site (16 Dec 2026).
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
@@ -15,6 +16,7 @@ const PINS = {
   'fonts/DMSans_700Bold.woff': '0d9f38fa8d524dacae577263afa3df290c80deef2ae0b0c211800013881c4a79',
   'fonts/OFL.txt': '9af36190332437f5ecd09974de43c1f7c77a310a996cdd8ceb25628b458840e1',
 };
+const SG_OBS = 'b7c3053ef8cba81304963edb4962d4bb5622f9c5030fc76d4f7148c0c13b295b'; // client/v1.4.0/sg-obs.js
 const sha = (f) => createHash('sha256').update(readFileSync(f)).digest('hex');
 
 test('family files match their pins', () => {
@@ -25,15 +27,26 @@ const pages = [];
 const walk = (d) => { for (const e of readdirSync(d, { withFileTypes: true })) { const p = join(d, e.name); if (e.isDirectory()) walk(p); else if (e.name.endsWith('.html')) pages.push(p); } };
 walk('site');
 
-test('every page has one strict CSP with font-src self, and no script', () => {
+test('sg-obs is v1.4.0 byte for byte', () => {
+  assert.equal(sha('site/assets/obs/sg-obs.js'), SG_OBS);
+});
+
+test('every page has one strict CSP, and loads only the counting scripts, from this site', () => {
   for (const p of pages) {
     const h = readFileSync(p, 'utf8');
     const csp = [...h.matchAll(/http-equiv="Content-Security-Policy" content="([^"]*)"/g)];
     assert.equal(csp.length, 1, `${p}: one CSP`);
     assert.match(csp[0][1], /default-src 'none'/, p);
     assert.match(csp[0][1], /font-src 'self'/, p);
-    assert.doesNotMatch(csp[0][1], /script-src/, p);
-    assert.doesNotMatch(h, /<script\b/i, p);
+    assert.match(csp[0][1], /script-src 'self';/, p);
+    assert.match(csp[0][1], /connect-src https:\/\/dev\.send\.sgraph\.ai;/, p);
+    const scripts = [...h.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)];
+    assert.equal(scripts.length, 2, `${p}: two scripts`);
+    for (const [, attrs, body] of scripts) {
+      assert.match(attrs, /src="[^"]*assets\/obs\/(config|sg-obs)\.js"/, p);
+      assert.equal(body.trim(), '', `${p}: no inline script`);
+    }
+    assert.match(h, /data-sg-obs-panel/, `${p}: the panel`);
   }
 });
 
