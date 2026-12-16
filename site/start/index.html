@@ -2,7 +2,7 @@
 <html lang="en-GB">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src https://dev.send.sgraph.ai; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Start here: Platform</title>
 <meta name="description" content="Where to start, for the owner of this site: connecting GitHub, the first change, and asking for more.">
@@ -23,6 +23,8 @@
 <meta name="twitter:image" content="https://platform.health.sovereignweb.site/assets/share/card-1200x630.jpg">
 <link rel="canonical" href="https://platform.health.sovereignweb.site/start/">
 <link rel="stylesheet" href="/start/start.css">
+<script defer src="/assets/obs/config.js"></script>
+<script defer src="/assets/obs/sg-obs.js"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -73,7 +75,7 @@
 <h2>3. Ask for one more pass</h2>
 <p>Open an issue at <a href="https://github.com/SovereignWebsite/Site__Health__Platform/issues/new">https://github.com/SovereignWebsite/Site__Health__Platform/issues/new</a> saying what you would like changed, or ask the person who made the site. The site's agents work from the repository, so the issue is the record.</p>
 <h2>4. It is yours</h2>
-<p>The files, the history and the address are in a repository you control. You can move it anywhere, at any time: it is plain HTML with no server code, no cookies and no tracking.</p>
+<p>The files, the history and the address are in a repository you control. You can move it anywhere, at any time: it is plain HTML with no server code and no cookies; any visit counting is set in its own files and described on its privacy page.</p>
 
 <footer>
 <nav class="site-links" aria-label="About this site">
@@ -83,6 +85,7 @@
   <a href="/policy/">How this site is governed</a>
 </nav>
 A sovereign website, made with the <a href="https://sovereignwebsite.org/">open pattern</a>. Source: <a href="https://github.com/SovereignWebsite/Site__Health__Platform">github.com/SovereignWebsite/Site__Health__Platform</a>.
+<p>This site counts visits, with no personal data: <a href="/privacy/#counting">how</a>. <span data-sg-obs-panel></span></p>
 </footer>
 </main>
 </body>
