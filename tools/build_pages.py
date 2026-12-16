@@ -65,6 +65,25 @@ def page(path, title, desc, mark, h1, body):
     nav = ''.join(
         f'<a href="{rel(depth, p)}"' + (' aria-current="page"' if p == path else '') + f'>{e(n)}</a>' for p, n in NAV)
     mvp_link = '' if path == 'my-knee-score/' else f' <a href="{rel(depth, "my-knee-score/")}">See the first example</a>.'
+    # Only the landing page opts into the studio layout. Keep the legal and reference pages unchanged.
+    studio = '' if path else '<link rel="stylesheet" href="assets/guide.css">\n<link rel="icon" type="image/svg+xml" href="assets/brand.svg">\n'
+    header_class = 'top' if path else 'top guide-head'
+    intro = f'<p class="mark">{e(mark)}</p>\n<h1>{h1}</h1>' if path else '''<div class="study"><div class="words"><span class="guide-eyebrow">Sovereign Health · For clinics</span>
+<h1>Your own <em>health site.</em></h1>
+<p>Choose a starting template, add your questions and branding, and commission an Agile Cell to build and maintain it with you.</p>
+<div class="guide-links"><a class="guide-primary" href="work-with-us/#clinicians">Work with us ↗</a>
+<a href="my-knee-score/">See My Knee Score</a></div>
+<p class="fine">The health sites are working examples. Your practice decides what to publish and who reviews each change.</p></div>
+<div class="guide-art"><ol class="guide-layers">
+<li><strong>Your website</strong>Brand, language and questions</li>
+<li><strong>Open template</strong>Pages, models and navigation</li>
+<li><strong>Your Agile Cell</strong>People, AI agents and review</li>
+</ol></div></div>
+<section class="guide-notes" aria-labelledby="guide-title">
+<div><small>Field notes</small><h2 id="guide-title">Make it yours</h2></div>
+<p>Start with a question your practice wants to ask. Choose the language, wording and branding in <a href="template/">the template</a>.</p>
+<p>An <a href="agents/">Agile Cell</a> brings people and AI agents together to adapt and maintain the site. Agree what needs clinical review before publication.</p>
+</section>'''
     return f'''<!doctype html>
 <html lang="en-GB">
 <head>
@@ -91,19 +110,18 @@ def page(path, title, desc, mark, h1, body):
 <link rel="canonical" href="{url}">
 <link rel="stylesheet" href="{rel(depth, 'family/health-family.css')}">
 <link rel="stylesheet" href="{rel(depth, 'assets/platform.css')}">
-</head>
+{studio}</head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 {family_bar()}
-<header class="top">
+<header class="{header_class}">
   <a class="name" href="{rel(depth, '')}">{SITE}</a>
   <nav class="own" aria-label="This site">{nav}</nav>
 </header>
 <main id="main">
 <p class="mvp"><strong>An MVP.</strong> This is a template, powered by <a href="https://riskmandate.ai/">RiskMandate</a> and
 <a href="https://sovereignwebsite.ai/">Sovereign Website</a>. The real versions need to be driven by websites and doctors.{mvp_link}</p>
-<p class="mark">{e(mark)}</p>
-<h1>{h1}</h1>{chr(10) + hero if path == '' else ''}
+{intro}{chr(10) + hero if path == '' else ''}
 {body.strip()}
 </main>
 <footer class="foot">
