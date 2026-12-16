@@ -52,6 +52,7 @@ body header .local-more summary {
   font:700 .9rem/1.4 var(--fam-font,system-ui,sans-serif); cursor:pointer;
   min-height:2.5rem; line-height:2.5rem; padding:0;
 }
+body header .local-more summary:focus-visible { outline:3px solid currentColor; outline-offset:3px }
 body header .local-more[open] { flex-basis:100% }
 body header .local-more > div { display:flex; flex-wrap:wrap; gap:.15rem 1rem }
 body header:has(> nav.local-links) nav.local-links:has(.local-more[open]) { flex-basis:100% }

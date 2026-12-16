@@ -64,13 +64,14 @@ def page(path, title, desc, mark, h1, body):
     full = SITE if not path else f'{title}: {SITE}'
     url = BASE + path
     card = BASE + 'assets/share/card-1200x630.jpg'
-    # Keep the current destination visible even when it belongs in More.
+    # Three main links stay visible; the current page also stays visible (Home included), even when it belongs in
+    # More. Both lists keep the family file's order (review PN-R1, PN-R2).
     primary = ('template/', 'your-data/', 'get-your-own/')
     def menu_link(item):
         dest, label = item
         active = ' aria-current="page"' if dest == path else ''
         return f'<a href="{rel(depth, dest)}"{active}>{e(label)}</a>'
-    visible = [item for item in NAV if item[0] in primary or (item[0] and item[0] == path)]
+    visible = [item for item in NAV if item[0] in primary or item[0] == path]
     other = [item for item in NAV if item not in visible]
     nav = ''.join(map(menu_link, visible))
     nav += '<details class="local-more"><summary>More</summary><div>' + ''.join(map(menu_link, other)) + '</div></details>'
