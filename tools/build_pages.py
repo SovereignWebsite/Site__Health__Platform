@@ -47,6 +47,16 @@ def family_bar():
     return '<nav class="health-sites" aria-label="Health family" data-health-family>' + ''.join(parts) + '</nav>'
 
 
+hero = """
+<div class="steps">
+  <a href="template/"><span>01 · Template</span><strong>Choose the experience</strong>Start with a check-up, records or a joint study.</a>
+  <a href="get-your-own/"><span>02 · Set-up</span><strong>Make it your own</strong>Plan your branding, content and Google connection.</a>
+  <a href="work-with-us/"><span>03 · Agile Cell</span><strong>Choose who does what</strong>Agree the tasks, permissions and human review.</a>
+</div>
+<p class="next"><a href="work-with-us/#clinicians">For clinicians →</a> <a href="my-knee-score/">Explore the case study</a></p>
+"""
+
+
 def page(path, title, desc, mark, h1, body):
     depth = path.count('/')
     full = SITE if not path else f'{title}: {SITE}'
@@ -94,6 +104,7 @@ def page(path, title, desc, mark, h1, body):
 <a href="https://sovereignwebsite.ai/">Sovereign Website</a>. The real versions need to be driven by websites and doctors.{mvp_link}</p>
 <p class="mark">{e(mark)}</p>
 <h1>{h1}</h1>
+{hero if path == '' else ''}
 {body.strip()}
 </main>
 <footer class="foot">
@@ -526,6 +537,25 @@ th,td{text-align:left;vertical-align:top;padding:.5rem .4rem;border-bottom:1px s
 @media (max-width:599px){table{font-size:.9rem}th,td{padding:.4rem .2rem}}
 '''
 
+CSS += '''
+:root{--bg:#faf7ed;--fg:#153e32;--muted:#385448;--line:#b7c9bd;--card:#fffef8;--accent:#87401f;--heading:Georgia,serif;--button:#fff}
+@media(prefers-color-scheme:dark){:root{--bg:#02091b;--fg:#f0f9fe;--muted:#bad0e4;--line:#284053;--card:#0c1f36;--accent:#bdfa80;--heading:system-ui,sans-serif;--button:#031026}}
+.top,main,.foot{max-width:76rem;padding-inline:clamp(1rem,4vw,4rem)}
+.top{padding-bottom:1rem;border-bottom:1px solid var(--line)}
+.top .own{gap:.5rem 1.2rem}
+main{padding-top:1.5rem}
+main>p:not(.mvp),main>ul:not(.cards),main>ol{max-width:68ch}
+.mvp{padding:1rem 1.3rem;margin-bottom:2.5rem}
+h1{font:400 clamp(2.8rem,5.5vw,5.4rem)/1.04 var(--heading);max-width:20ch;letter-spacing:-.055em;text-wrap:balance;margin:1rem 0 2rem}
+h2{font:500 clamp(1.6rem,3vw,2.6rem)/1.12 var(--heading);letter-spacing:-.035em;margin:3rem 0 1rem}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));gap:1rem}
+.steps a{display:block;background:var(--card);border:1px solid var(--line);border-radius:1rem;padding:1.4rem;color:var(--muted);text-decoration:none;font-size:1rem}
+.steps a:hover{border-color:var(--accent)}
+.steps strong{display:block;font-size:1.25rem;line-height:1.25;margin:.7rem 0}
+.steps span{color:var(--accent);font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;font-weight:700}
+.next{display:flex;flex-wrap:wrap;align-items:center;gap:1rem;margin:1.8rem 0}
+.next a:first-child{background:var(--accent);color:var(--button);border-radius:.6rem;text-decoration:none;padding:.8rem 1.1rem;font-weight:700}
+'''
 if __name__ == '__main__':
     os.makedirs(os.path.join(OUT, 'assets'), exist_ok=True)
     with open(os.path.join(OUT, 'assets', 'platform.css'), 'w', encoding='utf-8') as f:
