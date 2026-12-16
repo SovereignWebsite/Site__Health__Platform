@@ -1,4 +1,4 @@
-// Visit counting on Platform: sg-obs v1.4.0 byte for byte, on every page, and the privacy page names what it reads.
+// Visit counting on Platform: sg-obs v1.4.1 byte for byte, on every page, and the privacy page names what it reads.
 // Adapted from Site__Health__Shoulder tests/obs.test.mjs (0221e6f, cl-8.health.shoulder), suggested by cl-8.programme.dev.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
@@ -14,9 +14,9 @@ const pages = (dir = 'site') => readdirSync(join(root, dir)).flatMap((n) => {
   return n.endsWith('.html') ? [p] : [];
 });
 
-test('sg-obs.js is v1.4.0 byte for byte (Site__Template__Observability client/v1.4.0)', () => {
+test('sg-obs.js is v1.4.1 byte for byte (Site__Template__Observability client/v1.4.1, f393b7a)', () => {
   const h = createHash('sha256').update(readFileSync(join(root, 'site/assets/obs/sg-obs.js'))).digest('hex');
-  assert.equal(h, 'b7c3053ef8cba81304963edb4962d4bb5622f9c5030fc76d4f7148c0c13b295b');
+  assert.equal(h, '00243a8e32c03a6f9e3c2264c35f39f547a69ee61a736a99fd7fe4a01d454223');
 });
 
 test('every page loads config then sg-obs, deferred, with the panel', () => {

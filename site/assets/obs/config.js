@@ -2,7 +2,7 @@
 // sites/platform.health.sovereignweb.site/site.json at ed9dd52 (cl-1.observability@dinis, 16 Dec 2026), with enabled true,
 // its about key dropped, and about_url and privacy_url pointed at this site's /privacy/ page. The lane tokens and the key
 // are public on purpose: a token can only append to its lane, the key can only encrypt. Loaded before assets/obs/sg-obs.js
-// (v1.4.0, byte for byte). visitor true and visitor_days 30, as on Health. Visit counting on every health site: Dinis,
+// (v1.4.1, byte for byte). visitor true and visitor_days 30, as on Health. Visit counting on every health site: Dinis,
 // 16 Dec 2026 (relayed by cl-1.health.conductor ~01:37Z).
 window.SG_OBS_CONFIG = {
  "enabled": true,
