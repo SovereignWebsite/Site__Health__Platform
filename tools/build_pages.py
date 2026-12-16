@@ -6,6 +6,7 @@ It writes site/<page>/index.html for the pages in PAGES and site/assets/platform
 (start, admin, policy) and site/family/ (copied byte for byte from Site__Health) alone. All links are relative.
 No script on any page; no form; nothing is stored. Kept by cl-1.health.platform@dinis.
 """
+import re
 import html
 import json
 import os
@@ -21,9 +22,10 @@ CSP = ("default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self';
 
 FAMILY = json.load(open(os.path.join(OUT, 'family', 'family.json'), encoding='utf-8'))['sites']
 
-NAV = [('', 'Home'), ('your-data/', 'Your data'), ('template/', 'The template'), ('agents/', 'Agents'),
-       ('proof/', 'Proof'), ('cast/', 'The cast'), ('lab/', 'Research lab'), ('my-knee-score/', 'My Knee Score'), ('work-with-us/', 'Work with us'),
-       ('get-your-own/', 'Get your own')]
+# This site's own menu is its entry's "menu" in the family file (Site__Health two-level-nav, 924e835).
+NAV = [(url.removeprefix('/'), label) for label, url in next(x for x in FAMILY if x['id'] == 'platform')['menu']['links']]
+if any(not re.fullmatch(r'(?:[a-z0-9-]+/)?', p) for p, _ in NAV):
+    raise ValueError('Only local pages belong in the platform menu')
 
 
 def e(s):
@@ -62,8 +64,16 @@ def page(path, title, desc, mark, h1, body):
     full = SITE if not path else f'{title}: {SITE}'
     url = BASE + path
     card = BASE + 'assets/share/card-1200x630.jpg'
-    nav = ''.join(
-        f'<a href="{rel(depth, p)}"' + (' aria-current="page"' if p == path else '') + f'>{e(n)}</a>' for p, n in NAV)
+    # Keep the current destination visible even when it belongs in More.
+    primary = ('template/', 'your-data/', 'get-your-own/')
+    def menu_link(item):
+        dest, label = item
+        active = ' aria-current="page"' if dest == path else ''
+        return f'<a href="{rel(depth, dest)}"{active}>{e(label)}</a>'
+    visible = [item for item in NAV if item[0] in primary or (item[0] and item[0] == path)]
+    other = [item for item in NAV if item not in visible]
+    nav = ''.join(map(menu_link, visible))
+    nav += '<details class="local-more"><summary>More</summary><div>' + ''.join(map(menu_link, other)) + '</div></details>'
     mvp_link = '' if path == 'my-knee-score/' else f' <a href="{rel(depth, "my-knee-score/")}">See the first example</a>.'
     # Only the landing page opts into the studio layout. Keep the legal and reference pages unchanged.
     studio = '' if path else '<link rel="stylesheet" href="assets/guide.css">\n<link rel="icon" type="image/svg+xml" href="assets/brand.svg">\n'
@@ -112,13 +122,14 @@ def page(path, title, desc, mark, h1, body):
 <link rel="stylesheet" href="{rel(depth, 'assets/platform.css')}">
 <script defer src="{rel(depth, 'assets/obs/config.js')}"></script>
 <script defer src="{rel(depth, 'assets/obs/sg-obs.js')}"></script>
-{studio}</head>
+{studio}<link rel="stylesheet" href="{rel(depth, 'assets/local-nav.css')}">
+</head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 {family_bar()}
 <header class="{header_class}">
   <a class="name" href="{rel(depth, '')}">{SITE}</a>
-  <nav class="own" aria-label="This site">{nav}</nav>
+  <nav class="own local-links" aria-label="This site">{nav}</nav>
 </header>
 <main id="main">
 <p class="mvp"><strong>An MVP.</strong> This is a template, powered by <a href="https://riskmandate.ai/">RiskMandate</a> and
