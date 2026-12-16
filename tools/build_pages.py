@@ -103,8 +103,7 @@ def page(path, title, desc, mark, h1, body):
 <p class="mvp"><strong>An MVP.</strong> This is a template, powered by <a href="https://riskmandate.ai/">RiskMandate</a> and
 <a href="https://sovereignwebsite.ai/">Sovereign Website</a>. The real versions need to be driven by websites and doctors.{mvp_link}</p>
 <p class="mark">{e(mark)}</p>
-<h1>{h1}</h1>
-{hero if path == '' else ''}
+<h1>{h1}</h1>{chr(10) + hero if path == '' else ''}
 {body.strip()}
 </main>
 <footer class="foot">
